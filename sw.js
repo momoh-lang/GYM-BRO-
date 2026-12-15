@@ -1,4 +1,4 @@
-const CACHE='gym-bro-shell-v3';
+const CACHE='gym-bro-shell-v4';
 const IMAGE_CACHE='gym-bro-images-v1';
 const VIDEO_CACHE='gym-bro-videos-v1';
 const CORE=['./','./index.html','./training.html','./manifest.webmanifest','./icon.svg'];
@@ -11,6 +11,9 @@ const EXERCISE_IMAGES=[
 ];
 const OFFLINE_VIDEOS=[
  'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/lat-pull-down.mp4',
+ 'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/dumbbell-bench-press.mp4',
+ 'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/military-press.mp4',
+ 'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/standing-barbell-curl.mp4',
  'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-press.mp4',
  'https://upload.wikimedia.org/wikipedia/commons/1/18/Muscle_Strengthening_at_Home_-_Push-ups.webm'
 ];
