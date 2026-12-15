@@ -42,7 +42,7 @@ async function serveCachedVideo(request,url){
  if(!saved)return null;
  const range=request.headers.get('range');
  if(!range)return saved;
- const match=/bytes=(\\d+)-(\\d*)/.exec(range);
+ const match=/bytes=(\d+)-(\d*)/.exec(range);
  if(!match)return new Response('',{status:416,statusText:'Range Not Satisfiable'});
  const buffer=await saved.arrayBuffer();
  const start=Number(match[1]);
