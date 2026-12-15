@@ -11,7 +11,8 @@ const EXERCISE_IMAGES=[
 ];
 const OFFLINE_VIDEOS=[
  'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/lat-pull-down.mp4',
- 'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-press.mp4'
+ 'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-press.mp4',
+ 'https://upload.wikimedia.org/wikipedia/commons/1/18/Muscle_Strengthening_at_Home_-_Push-ups.webm'
 ];
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
