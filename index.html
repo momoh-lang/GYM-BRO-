@@ -319,6 +319,14 @@ function showFallback(message){
 function disposeViewer(){
  if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}
  if(controls){controls.dispose();controls=null}
+ if(activeModel){
+  const layer=activeModel.getObjectByName('muscles');
+  if(layer)layer.traverse(node=>{
+   if(!node.isMesh)return;
+   const materials=Array.isArray(node.material)?node.material:[node.material];
+   materials.forEach(material=>material?.dispose());
+  });
+ }
  if(renderer){renderer.dispose();renderer.domElement.remove();renderer=null}
  if(scene){scene.clear();scene=null}
  camera=null;activeModel=null;centerPoint=null;
