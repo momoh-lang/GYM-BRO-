@@ -1,4 +1,4 @@
-const CACHE='gym-bro-shell-v2';
+const CACHE='gym-bro-shell-v3';
 const IMAGE_CACHE='gym-bro-images-v1';
 const VIDEO_CACHE='gym-bro-videos-v1';
 const CORE=['./','./index.html','./training.html','./manifest.webmanifest','./icon.svg'];
