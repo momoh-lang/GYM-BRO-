@@ -163,6 +163,27 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 .video-note{font-size:11px!important;color:#aebba9!important;background:#1a251d;padding:10px 12px;border-radius:11px}
 @media(max-width:420px){.muscle-map{padding:12px}.anatomy-panel{padding:5px 2px 8px}.anatomy-panel svg{height:220px}.muscle-map-head{align-items:flex-start}.muscle-key{font-size:8px}}
 
+
+/* Interactive 3D anatomy viewer */
+.anatomy-stage{position:relative;overflow:hidden;border:1px solid #344638;border-radius:17px;background:radial-gradient(ellipse at 50% 38%,#25372a 0%,#111a14 72%);min-height:390px}
+.anatomy-canvas{width:100%;height:420px;position:relative;touch-action:none}
+.anatomy-canvas canvas{display:block;width:100%;height:100%;outline:none}
+.anatomy-toolbar{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:7px;pointer-events:none}
+.anatomy-toolbar button{pointer-events:auto;border:1px solid #617653;background:#17231b;color:#e8f1e3;border-radius:9px;padding:8px 13px;font-size:10px;font-family:inherit}
+.anatomy-toolbar button:focus-visible{outline:2px solid #c8f36a;outline-offset:2px}
+.anatomy-toolbar span{margin-inline-start:auto;color:#aab9a8;font-size:9px;background:#0b120dcc;padding:7px 9px;border-radius:8px}
+.anatomy-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#eef5e9;font-size:12px;text-align:center}
+.anatomy-loading small{font-size:10px;color:#9cac98}
+.anatomy-spinner{width:28px;height:28px;border:3px solid #ffffff25;border-top-color:#c8f36a;border-radius:50%;animation:anatomy-spin .8s linear infinite}
+@keyframes anatomy-spin{to{transform:rotate(360deg)}}
+.anatomy-error{padding:16px;color:#dce8d7;font-size:11px;line-height:1.9;text-align:center}
+.anatomy-fallback[hidden],.anatomy-error[hidden]{display:none!important}
+.anatomy-fallback .muscle-map{margin:0;border:0;padding:0;background:transparent}
+.anatomy-fallback .muscle-map-head,.anatomy-fallback .muscle-map-foot{display:none}
+.anatomy-credit{font-size:9px!important;color:#839283!important;line-height:1.8!important;margin:10px 0 0!important}
+.anatomy-credit a{color:#c8f36a;text-decoration:underline}
+@media(max-width:500px){.anatomy-stage{min-height:340px}.anatomy-canvas{height:365px}.anatomy-toolbar{top:9px;left:9px;right:9px}.anatomy-toolbar button{padding:8px 11px}.anatomy-toolbar span{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -192,7 +213,7 @@ const $=s=>document.querySelector(s);
 function render(){const q=$('#search').value.trim().toLowerCase();const items=exercises.filter(e=>(filter==='all'||(filter==='favorites'?favorites.has(e.id):e.cat===filter))&&(!q||[e.name,e.ar,e.muscle,e.muscleEn].join(' ').toLowerCase().includes(q)));$('#exerciseGrid').innerHTML=items.length?items.map(e=>`<article class="card" tabindex="0" role="button" onclick="openExercise('${e.id}')" onkeydown="if(event.key==='Enter')openExercise('${e.id}')"><div class="thumb"><img loading="lazy" src="${e.image}" alt="${e.alt}" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#34402c,#151a16)';"><button class="fav ${favorites.has(e.id)?'active':''}" type="button" aria-label="Favorite" aria-pressed="${favorites.has(e.id)}" onclick="toggleFavorite(event,'${e.id}')">${favorites.has(e.id)?'★':'☆'}</button><span class="tag">${lang==='ar'?'مبتدئ':'Beginner'}</span></div><div class="card-body"><h3>${lang==='ar'?e.ar:e.name}</h3><p>${lang==='ar'?e.muscle:e.muscleEn}</p><div class="card-foot"><span>${lang==='ar'?'عرض الشرح':'View guide'}</span><span>↗</span></div></div></article>`).join(''):`<div class="empty">${lang==='ar'?'مفيش نتائج. جرّب كلمة تانية.':'No results. Try another search.'}</div>`}
 function toggleFavorite(event,id){event.stopPropagation();if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('gym-bro-favorites',JSON.stringify([...favorites]))}catch{}render();if(filter==='favorites'&&!favorites.size)showToast(lang==='ar'?'تم حذف آخر تمرين من المفضلة':'Favorites is now empty')}
 
-function renderMuscleMap(e){
+function renderMuscleMapFallback(e){
  const frontHot={
   chest:['chest'],back:[],legs:[],shoulders:['shoulders'],arms:['arms'],home:['chest','shoulders','arms']
  };
@@ -211,6 +232,14 @@ function renderMuscleMap(e){
  '<g class="muscle-layer"><path class="'+cls('shoulders',b)+'" d="M55 80 Q67 68 83 73 L79 103 Q63 110 53 97Z M137 73 Q153 68 165 80 L167 97 Q157 110 141 103Z"/><path class="'+cls('back',b)+'" d="M83 91 Q95 78 108 87 L108 167 Q95 164 78 145 L73 112Z M112 87 Q125 78 137 91 L147 112 L142 145 Q125 164 112 167Z"/><path class="'+cls('arms',b)+'" d="M35 113 Q46 105 53 117 L43 158 Q37 166 30 157Z M167 113 Q174 105 185 113 L190 157 Q183 166 177 158Z"/><path class="'+cls('glutes',b)+'" d="M78 174 Q94 166 109 177 L108 218 Q94 230 78 216Z M112 177 Q127 166 142 174 L142 216 Q126 230 112 218Z"/><path class="'+cls('legs',b)+'" d="M80 226 Q94 218 108 226 L104 284 Q99 294 85 290 L77 251Z M112 226 Q126 218 140 226 L143 251 L135 290 Q121 294 116 284Z"/><path class="'+cls('legs',b)+'" d="M85 296 L104 296 L101 359 Q99 370 91 369 L83 363Z M116 296 L135 296 L137 363 Q129 374 121 369 L119 359Z"/></g>'+
  '<g class="muscle-lines"><path d="M110 83 L110 171 M79 111 Q94 132 109 139 M141 111 Q126 132 111 139 M110 179 L110 218 M91 231 L88 286 M129 231 L132 286 M99 300 L96 357 M121 300 L124 357"/></g></svg><b>'+(lang==='ar'?'الخلف':'Back')+'</b></div></div><p class="muscle-map-foot">'+(lang==='ar'?'اللون الأخضر يحدد المنطقة المرتبطة بالتمرين. الرسم تعليمي مبسّط وليس تشخيصًا طبيًا.':'Green marks the areas involved in this exercise. This is an educational illustration, not a medical assessment.')+'</p></section>';
 }
+
+function renderMuscleMap(e){
+ const ar=lang==='ar';
+ return '<section class="muscle-map"><div class="muscle-map-head"><div><strong>'+(ar?'العضلات المستهدفة':'Target muscle groups')+'</strong><small>'+(ar?'مجسم تشريحي ثلاثي الأبعاد':'Interactive 3D anatomy')+'</small></div><span class="muscle-key"><i></i>'+(ar?'العضلة المستهدفة':'Target muscles')+'</span></div>'+
+ '<div class="anatomy-stage"><div class="anatomy-toolbar"><button type="button" onclick="setAnatomyView(\'front\')">'+(ar?'الأمام':'Front')+'</button><button type="button" onclick="setAnatomyView(\'back\')">'+(ar?'الخلف':'Back')+'</button><span>'+(ar?'اسحب للتدوير':'Drag to rotate')+'</span></div><div id="anatomy3d" class="anatomy-canvas"><div class="anatomy-loading"><span class="anatomy-spinner"></span><b>'+(ar?'جاري تحميل المجسم ثلاثي الأبعاد...':'Loading 3D anatomy...')+'</b><small>'+(ar?'قد يستغرق التحميل الأول بضع ثوانٍ':'First load may take a few seconds')+'</small></div></div><div class="anatomy-error" hidden></div></div>'+
+ '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس، واستخدم زري الأمام والخلف. اللون الأخضر يوضح العضلات المرتبطة بالتمرين.':'Rotate with touch or mouse. Use Front and Back to change the view. Green marks the muscles involved.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0); female organs: Human Reference Atlas, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
+}
+
 let activeExerciseId=null;
 function openExercise(id){
  activeExerciseId=id;const e=exercises.find(x=>x.id===id);const ar=lang==='ar';const previousVideo=$('#detailContent video');if(previousVideo){previousVideo.pause();previousVideo.removeAttribute('src');previousVideo.load();}const previousFrame=$('#detailContent iframe');if(previousFrame)previousFrame.src='about:blank';
@@ -224,6 +253,7 @@ function openExercise(id){
  : '<h3>'+(ar?'الفيديو غير متاح حاليًا':'Video coming soon')+'</h3>';
  $('#detailContent').innerHTML='<h2>'+(ar?e.ar:e.name)+'</h2><img class="detail-img" src="'+e.image+'" alt="'+e.alt+'"><div class="equipment-line"><b>'+(ar?'الأداة:':'Equipment:')+'</b><span>'+(e.equipment||'—')+'</span></div><p><b>'+(ar?'العضلات المستهدفة':'Target muscles')+':</b> '+(ar?e.muscle:e.muscleEn)+'</p>'+renderMuscleMap(e)+'<h3>'+(ar?'طريقة الأداء خطوة بخطوة':'Step-by-step technique')+'</h3><div class="steps"><div class="step"><b>01 · '+(ar?'اضبط وضعك':'SET UP')+'</b><p>'+(ar?e.setup:e.setupEn)+'</p></div><div class="step"><b>02 · '+(ar?'نفّذ الحركة':'MOVE')+'</b><p>'+(ar?e.move:e.moveEn)+'</p></div><div class="step"><b>03 · '+(ar?'ارجع بتحكم':'RETURN')+'</b><p>'+(ar?e.return:e.returnEn)+'</p></div></div>'+videoMarkup+'<p>'+(ar?'ابدأ بمقاومة خفيفة ومريحة، واطلب من مدرب الجيم التأكد من ضبط الجهاز والتكنيك أول مرة.':'Start with light, comfortable resistance. Ask a gym coach to check the setup and technique the first time.')+'</p>';
  $('#detail').classList.add('open');
+ window.dispatchEvent(new CustomEvent('gymbro:anatomy',{detail:{exercise:e}}));
  
 }
 async function updateVideoStatus(url){
@@ -242,7 +272,7 @@ async function saveVideoOffline(id){
   if(status)status.textContent=lang==='ar'?'✓ تم الحفظ! جرّب تشغيله بعد فصل الإنترنت.':'✓ Saved! Try playing it after turning off the internet.';
  }catch(error){if(status)status.textContent=lang==='ar'?'تعذر الحفظ. جرّب مرة أخرى مع اتصال إنترنت مستقر.':'Could not save. Try again with a stable connection.';}
 }
-function stopExerciseVideo(){const video=$('#detailContent video');if(video){video.pause();video.removeAttribute('src');video.load();}const frame=$('#detailContent iframe');if(frame)frame.src='about:blank';$('#detailContent').innerHTML='';activeExerciseId=null;$('#detail').classList.remove('open')}
+function stopExerciseVideo(){window.dispatchEvent(new Event('gymbro:anatomy-close'));const video=$('#detailContent video');if(video){video.pause();video.removeAttribute('src');video.load();}const frame=$('#detailContent iframe');if(frame)frame.src='about:blank';$('#detailContent').innerHTML='';activeExerciseId=null;$('#detail').classList.remove('open')}
 $('#close').onclick=stopExerciseVideo;$('#detail').onclick=e=>{if(e.target.id==='detail')stopExerciseVideo()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detail').classList.contains('open'))stopExerciseVideo()});$('#search').addEventListener('input',render);
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(el=>el.innerHTML=el.dataset[lang]);$('#langBtn').textContent=lang==='ar'?'EN':'عربي';if(activeExerciseId)openExercise(activeExerciseId);$('#search').placeholder=lang==='ar'?'ابحث عن تمرين أو عضلة...':'Search exercise or muscle...';const labels={all:['الكل','All'],chest:['صدر','Chest'],back:['ظهر','Back'],legs:['رجل','Legs'],shoulders:['كتف','Shoulders'],arms:['ذراع','Arms'],home:['منزلي','Home'],favorites:['★ المفضلة','★ Favorites']};document.querySelectorAll('.chip').forEach(b=>b.textContent=labels[b.dataset.filter][lang==='ar'?0:1]);render()}
@@ -250,4 +280,144 @@ $('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang()};let deferredP
 function showToast(msg){$('#toast').textContent=msg;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2300)}
 render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import { MeshoptDecoder } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js';
+
+const MODEL_URL='https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb';
+const MUSCLE_TARGETS={
+ chest:['chest_muscles_l','chest_muscles_r','deltoid_l','deltoid_r','upper_arm_muscles_l','upper_arm_muscles_r'],
+ back:['back_muscles_l','back_muscles_r','trapezius_l','trapezius_r'],
+ legs:['quadriceps_l','quadriceps_r','hamstrings_l','hamstrings_r','gluteal_l','gluteal_r','calf_l','calf_r'],
+ shoulders:['deltoid_l','deltoid_r','shoulder_muscles_l','shoulder_muscles_r','trapezius_l','trapezius_r','rotator_cuff_l','rotator_cuff_r'],
+ arms:['upper_arm_muscles_l','upper_arm_muscles_r','forearm_muscles_l','forearm_muscles_r'],
+ home:['chest_muscles_l','chest_muscles_r','deltoid_l','deltoid_r','upper_arm_muscles_l','upper_arm_muscles_r']
+};
+let modelTemplate=null,renderer=null,scene=null,camera=null,controls=null,resizeObserver=null,activeModel=null,centerPoint=null,viewDistance=3.8;
+
+function getViewer(){return document.getElementById('anatomy3d')}
+function setLoading(message){
+ const el=getViewer();if(!el)return;
+ let box=el.querySelector('.anatomy-loading');
+ if(!box){box=document.createElement('div');box.className='anatomy-loading';el.appendChild(box)}
+ box.innerHTML='<span class="anatomy-spinner"></span><b>'+message+'</b>';
+}
+function showFallback(message){
+ const stage=document.querySelector('.anatomy-stage');
+ const fallback=document.querySelector('.anatomy-fallback');
+ const error=document.querySelector('.anatomy-error');
+ if(stage)stage.style.display='none';
+ if(fallback)fallback.hidden=false;
+ if(error){error.hidden=false;error.textContent=message}
+}
+function disposeViewer(){
+ if(resizeObserver){resizeObserver.disconnect();resizeObserver=null}
+ if(controls){controls.dispose();controls=null}
+ if(renderer){renderer.dispose();renderer.domElement.remove();renderer=null}
+ if(scene){scene.clear();scene=null}
+ camera=null;activeModel=null;centerPoint=null;
+}
+function setView(side){
+ if(!camera||!controls||!centerPoint)return;
+ const sign=side==='back'?-1:1;
+ camera.position.set(centerPoint.x,centerPoint.y+0.04,centerPoint.z+viewDistance*sign);
+ camera.lookAt(centerPoint);controls.target.copy(centerPoint);controls.update();
+ if(renderer&&scene)renderer.render(scene,camera);
+}
+window.setAnatomyView=setView;
+
+function materialFor(mesh,isTarget){
+ const cloneOne=m=>{
+  const material=m.clone();
+  if(material.color)material.color.set(isTarget?'#c8f36a':'#a96e69');
+  if(material.emissive){material.emissive.set(isTarget?'#426d16':'#000000');material.emissiveIntensity=isTarget?.42:0}
+  material.roughness=.78;
+  material.metalness=0;
+  return material;
+ };
+ mesh.material=Array.isArray(mesh.material)?mesh.material.map(cloneOne):cloneOne(mesh.material);
+}
+function applyMuscleHighlight(root,exercise){
+ const muscleGroup=root.getObjectByName('muscles');
+ if(!muscleGroup)throw new Error('Muscle layer not found');
+ ['skin','skeleton','organs','vessels','nerves'].forEach(name=>{
+  const layer=root.getObjectByName(name);if(layer)layer.visible=false;
+ });
+ muscleGroup.visible=true;
+ muscleGroup.traverse(node=>{if(node.isMesh)materialFor(node,false)});
+ const keys=MUSCLE_TARGETS[exercise.cat]||MUSCLE_TARGETS.home;
+ keys.forEach(key=>{
+  const part=root.getObjectByName(key);
+  if(part)part.traverse(node=>{if(node.isMesh)materialFor(node,true)});
+ });
+}
+function renderModel(exercise){
+ const host=getViewer();if(!host)return;
+ disposeViewer();host.innerHTML='';
+ scene=new THREE.Scene();scene.background=new THREE.Color('#111a14');
+ const width=Math.max(host.clientWidth,280),height=Math.max(host.clientHeight,320);
+ camera=new THREE.PerspectiveCamera(34,width/height,.01,80);
+ renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
+ renderer.setSize(width,height);renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+ host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xe7f4e4,0x253126,2.1));
+ const keyLight=new THREE.DirectionalLight(0xffffff,2.4);keyLight.position.set(3,4,5);scene.add(keyLight);
+ const fillLight=new THREE.DirectionalLight(0xc8f36a,.65);fillLight.position.set(-3,2,-3);scene.add(fillLight);
+ activeModel=modelTemplate.scene.clone(true);
+ applyMuscleHighlight(activeModel,exercise);
+ scene.add(activeModel);
+ const bounds=new THREE.Box3().setFromObject(activeModel);
+ centerPoint=bounds.getCenter(new THREE.Vector3());
+ const size=bounds.getSize(new THREE.Vector3());
+ viewDistance=Math.max(size.y*2.25,size.x*4.1,3.5);
+ camera.position.set(centerPoint.x,centerPoint.y+0.04,centerPoint.z+viewDistance);
+ camera.lookAt(centerPoint);
+ controls=new OrbitControls(camera,renderer.domElement);
+ controls.target.copy(centerPoint);controls.enableDamping=false;controls.enablePan=false;
+ controls.minDistance=Math.max(1.7,size.y*.95);controls.maxDistance=size.y*4.2;
+ controls.minPolarAngle=.12;controls.maxPolarAngle=Math.PI-.12;
+ controls.addEventListener('change',()=>{if(renderer&&scene)renderer.render(scene,camera)});
+ controls.update();
+ const resize=()=>{
+  if(!renderer||!camera)return;
+  const w=Math.max(host.clientWidth,280),h=Math.max(host.clientHeight,320);
+  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);
+  renderer.render(scene,camera);
+ };
+ resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
+ renderer.render(scene,camera);
+}
+async function loadAnatomy(exercise){
+ const host=getViewer();if(!host)return;
+ const stage=document.querySelector('.anatomy-stage');
+ const fallback=document.querySelector('.anatomy-fallback');
+ const error=document.querySelector('.anatomy-error');
+ if(stage)stage.style.display='';
+ if(fallback)fallback.hidden=true;
+ if(error)error.hidden=true;
+ setLoading(document.documentElement.lang==='ar'?'جاري تحميل المجسم...':'Loading the 3D model...');
+ try{
+  if(!modelTemplate){
+   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+   modelTemplate=await loader.loadAsync(MODEL_URL);
+  }
+  if(!document.getElementById('anatomy3d'))return;
+  renderModel(exercise);
+ }catch(err){
+  console.error('GYM BRO 3D anatomy:',err);
+  showFallback(document.documentElement.lang==='ar'?'تعذر تحميل المجسم الآن. يظهر الرسم التوضيحي بدلًا منه. اتصل بالإنترنت وحاول مرة أخرى.':'The 3D model could not load. Showing the anatomy illustration instead. Connect to the internet and try again.');
+ }
+}
+window.addEventListener('gymbro:anatomy',event=>loadAnatomy(event.detail.exercise));
+window.addEventListener('gymbro:anatomy-close',disposeViewer);
+if('serviceWorker'in navigator){
+ navigator.serviceWorker.ready.then(reg=>reg.active?.postMessage({type:'CACHE_ANATOMY_ASSETS'})).catch(()=>{});
+}
+</script>
+
 </body></html>
