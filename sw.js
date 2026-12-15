@@ -1,4 +1,12 @@
-const CACHE='gym-bro-shell-v5';
+const CACHE='gym-bro-shell-v6';
+const ANATOMY_CACHE='gym-bro-anatomy-v1';
+const ANATOMY_ASSETS=[
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js',
+ 'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb'
+];
 const IMAGE_CACHE='gym-bro-images-v1';
 const VIDEO_CACHE='gym-bro-videos-v1';
 const CORE=['./','./index.html','./training.html','./manifest.webmanifest','./icon.svg'];
@@ -30,7 +38,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()));
 
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- const keep=[CACHE,IMAGE_CACHE,VIDEO_CACHE];
+ const keep=[CACHE,IMAGE_CACHE,VIDEO_CACHE,ANATOMY_CACHE];
  const keys=await caches.keys();
  await Promise.all(keys.filter(key=>!keep.includes(key)).map(key=>caches.delete(key)));
  await self.clients.claim();
@@ -55,10 +63,38 @@ async function serveCachedVideo(request,url){
  return new Response(buffer.slice(start,end+1),{status:206,statusText:'Partial Content',headers});
 }
 
+
+self.addEventListener('message',event=>{
+ if(event.data?.type!=='CACHE_ANATOMY_ASSETS')return;
+ event.waitUntil((async()=>{
+  const cache=await caches.open(ANATOMY_CACHE);
+  await Promise.allSettled(ANATOMY_ASSETS.map(async url=>{
+   if(await cache.match(url))return;
+   const response=await fetch(url,{mode:'cors'});
+   if(response.ok)await cache.put(url,response);
+  }));
+ })());
+});
+
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET')return;
  const url=new URL(req.url);
+
+ if(url.hostname==='cdn.jsdelivr.net'&&(url.pathname.includes('/three@0.170.0/')||url.pathname.includes('/open-anatomy-3d@0.1.0/'))){
+  event.respondWith((async()=>{
+   const cache=await caches.open(ANATOMY_CACHE);
+   const saved=await cache.match(req);
+   if(saved)return saved;
+   try{
+    const response=await fetch(req);
+    if(response.ok)await cache.put(req,response.clone());
+    return response;
+   }catch{return new Response('3D anatomy asset is not available offline',{status:504,statusText:'Anatomy asset unavailable'});}
+  })());
+  return;
+ }
+
 
  if(OFFLINE_VIDEOS.includes(req.url)){
   event.respondWith((async()=>{
