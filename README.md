@@ -12,7 +12,15 @@ Open `index.html` in a browser, or serve this folder with any static web server.
 4. Wait for the Pages URL to appear.
 
 ## Offline behavior
-The app shell is cached after the first successful visit over HTTPS. Exercise photos are hosted remotely and may need an internet connection; the written exercise guide remains part of the app shell. This is not full offline media support.
+- The app shell is cached after the first successful visit over HTTPS.
+- Exercise photos are cached when available and may need one online visit first.
+- Offline videos are saved individually from each exercise's **Save video offline** button. Keep the app open until the saved confirmation appears.
+- Video files use the browser Cache API and remain on that device/browser profile. Clearing site data can remove them.
+- The video library is intentionally partial: only videos with a suitable reusable licence and a close exercise match are included. Do not assume an exercise has an offline video unless its detail page shows the save button.
+
+## Video credits and licences
+- Lat Pulldown and Leg Press: Workout Free Videos project, released under CC0 1.0 Universal: https://github.com/namnq/workout-free-videos
+- Push-up: Centers for Disease Control and Prevention (CDC), U.S. federal government work, public domain. Source file: https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm
 
 ## Safety
 The guides are general educational information, not a substitute for in-person coaching. Start with comfortable resistance, use controlled movement, and ask a qualified gym coach to check machine setup and technique.
@@ -22,5 +30,6 @@ The guides are general educational information, not a substitute for in-person c
 - Search and muscle-group filters
 - Exercise detail sheets with setup, movement and return steps
 - Installable PWA shell and service-worker cache
+- Individual offline video saving for the exercises that have licensed video files
 
 Exercise photography is illustrative and should be checked against the exact machine model at the gym.
