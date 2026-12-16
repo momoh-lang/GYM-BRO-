@@ -1,4 +1,4 @@
-const CACHE='gym-bro-shell-v17';
+const CACHE='gym-bro-shell-v18';
 const ANATOMY_CACHE='gym-bro-anatomy-v1';
 const ANATOMY_ASSETS=[
  'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
