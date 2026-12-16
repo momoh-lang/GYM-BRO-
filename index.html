@@ -396,7 +396,9 @@ function applyMuscleHighlight(root,exercise){
  ['skin','skeleton','organs','vessels','nerves'].forEach(name=>{
   const layer=root.getObjectByName(name);if(layer)layer.visible=false;
  });
- // Preserve all source materials and original anatomical colors.
+ // Clone materials once so cleanup never disposes the shared source model.
+ muscleGroup.traverse(node=>{if(node.isMesh){const clone=m=>m.clone();node.material=Array.isArray(node.material)?node.material.map(clone):clone(node.material)}});
+ // Preserve every original anatomical color; no muscle is recolored.
  muscleGroup.visible=true;
 }
 function renderModel(exercise){
