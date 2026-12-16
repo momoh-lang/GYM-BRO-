@@ -194,6 +194,7 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 .anatomy-heading p{margin:0!important;color:#91a2b4!important;font-size:11px!important;line-height:1.8!important}
 .anatomy-original{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 11px;border:1px solid #3b5264;border-radius:999px;background:#172635;color:#c4d6e5;font-size:9px}
 .anatomy-original i,.anatomy-topline>span i{width:7px;height:7px;border-radius:50%;background:#8ec8a3;box-shadow:0 0 12px #8ec8a366;display:inline-block}
+.anatomy-original .anatomy-secondary-dot{background:#e5a56d;box-shadow:0 0 12px #e5a56d66}
 .anatomy-layout{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:14px;align-items:stretch}
 .anatomy-stage{min-width:0;min-height:490px;border:1px solid #35485a;border-radius:20px;background:radial-gradient(ellipse at 50% 43%,#293b4a 0%,#182635 38%,#0d1722 78%);overflow:hidden;position:relative;box-shadow:inset 0 1px #ffffff0c}
 .anatomy-canvas{height:420px;min-height:420px;position:relative;touch-action:none}
@@ -425,8 +426,8 @@ function applyMuscleHighlight(root,exercise){
    material.needsUpdate=true;
   });
  };
- primary.forEach(mesh=>tint(mesh,0x55c9ee,.62));
- secondary.forEach(mesh=>{if(!primary.has(mesh))tint(mesh,0x8ebbd2,.30)});
+ primary.forEach(mesh=>tint(mesh,0x8ec8a3,.62));
+ secondary.forEach(mesh=>{if(!primary.has(mesh))tint(mesh,0xe5a56d,.38)});
  muscleGroup.visible=true;
 }
 function renderModel(exercise){
