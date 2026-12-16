@@ -148,13 +148,13 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 .muscle-map-head strong{display:block;color:#f2f7ee;font-size:14px}
 .muscle-map-head small{display:block;color:#94a493;font-size:10px;margin-top:4px}
 .muscle-key{display:flex;align-items:center;gap:6px;color:#b6c4b3;font-size:9px;white-space:nowrap}
-.muscle-key i{width:9px;height:9px;background:#c8f36a;border-radius:50%;box-shadow:0 0 10px #c8f36a80}.muscle-key i.secondary-key{background:#f0b65a;box-shadow:0 0 10px #f0b65a70}
+.muscle-key i{width:9px;height:9px;background:#c8f36a;border-radius:50%;box-shadow:0 0 10px #c8f36a80}.muscle-key i.inactive-key{background:#303b32;box-shadow:none;border:1px solid #526153}
 .anatomy-views{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .anatomy-panel{min-width:0;text-align:center;background:radial-gradient(ellipse at 50% 40%,#28392d,#111a14 72%);border:1px solid #2c3b30;border-radius:15px;padding:8px 5px 10px}
 .anatomy-panel svg{display:block;width:100%;height:260px;max-width:210px;margin:auto}
 .anatomy-panel>b{display:block;color:#bdcbb9;font-size:10px;margin-top:2px}
 .body-outline{opacity:.94}
-.muscle-region{fill:#65796a;stroke:#a4b5a1;stroke-width:1.1;opacity:.62;transition:fill .2s,opacity .2s}
+.muscle-region{fill:#202a22;stroke:#39483b;stroke-width:1.1;opacity:.96;transition:fill .2s,opacity .2s}
 .muscle-region.active{fill:#c8f36a;stroke:#efffbf;opacity:1;filter:drop-shadow(0 0 5px #c8f36a66)}
 .muscle-lines{fill:none;stroke:#d4dfd0;stroke-width:1;opacity:.27;stroke-linecap:round}
 .muscle-map-foot{font-size:10px!important;color:#92a190!important;text-align:center;margin:12px 0 0}
@@ -235,9 +235,9 @@ function renderMuscleMapFallback(e){
 
 function renderMuscleMap(e){
  const ar=lang==='ar';
- return '<section class="muscle-map"><div class="muscle-map-head"><div><strong>'+(ar?'العضلات المستهدفة':'Target muscle groups')+'</strong><small>'+(ar?'مجسم تشريحي ثلاثي الأبعاد':'Interactive 3D anatomy')+'</small></div><span class="muscle-key"><i></i>'+(ar?'أساسية':'Primary')+' <i class="secondary-key"></i>'+(ar?'مساعدة':'Assisting')+'</span></div>'+
+ return '<section class="muscle-map"><div class="muscle-map-head"><div><strong>'+(ar?'العضلات المستهدفة':'Target muscle groups')+'</strong><small>'+(ar?'مجسم تشريحي ثلاثي الأبعاد':'Interactive 3D anatomy')+'</small></div><span class="muscle-key"><i></i>'+(ar?'أساسية':'Primary')+' <i class="inactive-key"></i>'+(ar?'باقي العضلات':'Other muscles')+'</span></div>'+
  '<div class="anatomy-stage"><div class="anatomy-toolbar"><button type="button" onclick="setAnatomyView(\'front\')">'+(ar?'الأمام':'Front')+'</button><button type="button" onclick="setAnatomyView(\'back\')">'+(ar?'الخلف':'Back')+'</button><span>'+(ar?'اسحب للتدوير':'Drag to rotate')+'</span></div><div id="anatomy3d" class="anatomy-canvas"><div class="anatomy-loading"><span class="anatomy-spinner"></span><b>'+(ar?'جاري تحميل المجسم ثلاثي الأبعاد...':'Loading 3D anatomy...')+'</b><small>'+(ar?'قد يستغرق التحميل الأول بضع ثوانٍ':'First load may take a few seconds')+'</small></div></div><div class="anatomy-error" hidden></div></div>'+
- '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس. الأخضر يوضح العضلات الأساسية، والبرتقالي العضلات المساعدة. التلوين تقريبي لمجموعات عضلية.':'Rotate with touch or mouse. Green marks primary muscles; amber marks assisting groups. Highlights are approximate muscle groups, not a measurement of muscle activation.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0). Male model adapted by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0. Educational visualization only.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
+ '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس. العضلات الفاتحة هي المشاركة في التمرين، والغامقة هي باقي العضلات. التحديد تقريبي لمجموعات عضلية.':'Rotate with touch or mouse. Light muscles are involved in the exercise; dark muscles are the other groups. Group boundaries are approximate.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0). Male model adapted by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0. Educational visualization only.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
 }
 
 let activeExerciseId=null;
@@ -344,8 +344,10 @@ window.setAnatomyView=setView;
 function materialFor(mesh,isTarget){
  const cloneOne=m=>{
   const material=m.clone();
-  if(material.color)material.color.set(isTarget?'#c8f36a':'#f0b65a');
-  if(material.emissive){material.emissive.set(isTarget?'#426d16':'#000000');material.emissiveIntensity=isTarget?.42:0}
+  if(material.color)material.color.set(isTarget?'#d8f7a0':'#263229');
+  if(material.emissive){material.emissive.set(isTarget?'#6b9d2e':'#000000');material.emissiveIntensity=isTarget?.5:0}
+  material.transparent=false;
+  material.opacity=1;
   material.roughness=.78;
   material.metalness=0;
   return material;
@@ -365,7 +367,7 @@ function applyMuscleHighlight(root,exercise){
   const part=root.getObjectByName(key);
   if(part)part.traverse(node=>{if(node.isMesh)materialFor(node,isPrimary)});
  });
- applyKeys(groups.secondary,false);
+ applyKeys(groups.secondary,true);
  applyKeys(groups.primary,true);
 }
 function renderModel(exercise){
