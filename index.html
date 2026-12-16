@@ -285,15 +285,10 @@ function renderMuscleMapFallback(e){
 }
 
 function renderMuscleMap(e){
- const ar=lang==='ar',title=ar?'التشريح ثلاثي الأبعاد':'3D ANATOMY';
- const target=ar?(e.muscle||'العضلات المشاركة في التمرين'):(e.muscleEn||'Muscles involved in this exercise');
- return '<section class="muscle-map anatomy-experience" aria-label="'+title+'">'+
- '<div class="anatomy-heading"><div><span class="anatomy-eyebrow">GYM BRO / ANATOMY LAB</span><h3>'+title+'</h3><p>'+(ar?'استكشف العضلات من كل الزوايا':'Explore the muscular system from every angle')+'</p></div><span class="anatomy-original"><i></i>'+(ar?'ألوان طبيعية':'Natural colors')+'</span></div>'+
- '<div class="anatomy-layout"><div class="anatomy-stage"><div class="anatomy-topline"><span><i></i>'+(ar?'مجسم تفاعلي':'INTERACTIVE MODEL')+'</span><small>360° VIEW</small></div>'+
- '<div id="anatomy3d" class="anatomy-canvas"><div class="anatomy-loading"><span class="anatomy-spinner"></span><b>'+(ar?'جاري تجهيز المجسم...':'Preparing the anatomy model...')+'</b><small>'+(ar?'التحميل الأول قد يستغرق لحظات':'First load may take a moment')+'</small></div></div>'+
- '<div class="anatomy-controls"><div class="anatomy-view-buttons"><button type="button" class="active" onclick="setAnatomyView(\'front\')">'+(ar?'الأمام':'Front')+'</button><button type="button" onclick="setAnatomyView(\'back\')">'+(ar?'الخلف':'Back')+'</button></div><span class="anatomy-drag-hint">↔ '+(ar?'اسحب للتدوير':'Drag to rotate')+'</span></div><div class="anatomy-error" hidden></div></div>'+
- '<aside class="anatomy-info"><span class="anatomy-info-label">'+(ar?'التمرين الحالي':'CURRENT EXERCISE')+'</span><strong>'+(ar?e.ar:e.name)+'</strong><div class="anatomy-divider"></div><span class="anatomy-info-label">'+(ar?'العضلات المشاركة':'MUSCLES INVOLVED')+'</span><p>'+target+'</p><div class="anatomy-natural-note"><span>●</span>'+(ar?'المجسم يعرض الألوان التشريحية الأصلية. أسماء العضلات موضحة هنا بدون تغيير ألوانها.':'Original anatomical colors are preserved. Muscle groups are described here without recoloring the model.')+'</div><div class="anatomy-gesture"><b>↻</b><span>'+(ar?'حرّك بإصبعك أو بالماوس لاستكشاف المجسم.':'Use touch or your mouse to explore the model.')+'</span></div></aside></div>'+
- '<p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0). Model adapted by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0. Educational visualization only.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
+ const ar=lang==='ar';
+ return '<section class="muscle-map"><div class="muscle-map-head"><div><strong>'+(ar?'العضلات المستهدفة':'Target muscle groups')+'</strong><small>'+(ar?'مجسم تشريحي ثلاثي الأبعاد':'Interactive 3D anatomy')+'</small></div><span class="muscle-key"><i></i>'+(ar?'العضلة المستهدفة':'Target muscles')+'</span></div>'+
+ '<div class="anatomy-stage"><div class="anatomy-toolbar"><button type="button" onclick="setAnatomyView(\'front\')">'+(ar?'الأمام':'Front')+'</button><button type="button" onclick="setAnatomyView(\'back\')">'+(ar?'الخلف':'Back')+'</button><span>'+(ar?'اسحب للتدوير':'Drag to rotate')+'</span></div><div id="anatomy3d" class="anatomy-canvas"><div class="anatomy-loading"><span class="anatomy-spinner"></span><b>'+(ar?'جاري تحميل المجسم ثلاثي الأبعاد...':'Loading 3D anatomy...')+'</b><small>'+(ar?'قد يستغرق التحميل الأول بضع ثوانٍ':'First load may take a few seconds')+'</small></div></div><div class="anatomy-error" hidden></div></div>'+
+ '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس، واستخدم زري الأمام والخلف. اللون الأخضر يوضح العضلات المرتبطة بالتمرين.':'Rotate with touch or mouse. Use Front and Back to change the view. Green marks the muscles involved.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0); female organs: Human Reference Atlas, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
 }
 
 let activeExerciseId=null;
@@ -397,29 +392,45 @@ function setView(side){
 }
 window.setAnatomyView=setView;
 
+function materialFor(mesh,isTarget){
+ const cloneOne=m=>{
+  const material=m.clone();
+  if(material.color)material.color.set(isTarget?'#c8f36a':'#a96e69');
+  if(material.emissive){material.emissive.set(isTarget?'#426d16':'#000000');material.emissiveIntensity=isTarget?.42:0}
+  material.roughness=.78;
+  material.metalness=0;
+  return material;
+ };
+ mesh.material=Array.isArray(mesh.material)?mesh.material.map(cloneOne):cloneOne(mesh.material);
+}
 function applyMuscleHighlight(root,exercise){
  const muscleGroup=root.getObjectByName('muscles');
  if(!muscleGroup)throw new Error('Muscle layer not found');
  ['skin','skeleton','organs','vessels','nerves'].forEach(name=>{
   const layer=root.getObjectByName(name);if(layer)layer.visible=false;
  });
- // Preserve all source materials and original anatomical colors.
  muscleGroup.visible=true;
+ muscleGroup.traverse(node=>{if(node.isMesh)materialFor(node,false)});
+ const targets=EXERCISE_MUSCLES[exercise.id]||{primary:[],secondary:[]};
+ [...targets.primary,...targets.secondary].forEach(key=>{
+  const part=root.getObjectByName(key);
+  if(part)part.traverse(node=>{if(node.isMesh)materialFor(node,true)});
+ });
 }
 function renderModel(exercise){
  const host=getViewer();if(!host)return;
  disposeViewer();host.innerHTML='';
- scene=new THREE.Scene();scene.background=null;
+ scene=new THREE.Scene();scene.background=new THREE.Color('#111a14');
  const width=Math.max(host.clientWidth,280),height=Math.max(host.clientHeight,320);
  camera=new THREE.PerspectiveCamera(34,width/height,.01,80);
- renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
+ renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
  renderer.setSize(width,height);renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
  host.appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xeaf3ff,0x26313d,1.65));
- const keyLight=new THREE.DirectionalLight(0xffffff,2.15);keyLight.position.set(3,4,5);scene.add(keyLight);
- const fillLight=new THREE.DirectionalLight(0xb9d6eb,.55);fillLight.position.set(-3,2,-3);scene.add(fillLight);
+ scene.add(new THREE.HemisphereLight(0xe7f4e4,0x253126,2.1));
+ const keyLight=new THREE.DirectionalLight(0xffffff,2.4);keyLight.position.set(3,4,5);scene.add(keyLight);
+ const fillLight=new THREE.DirectionalLight(0xc8f36a,.65);fillLight.position.set(-3,2,-3);scene.add(fillLight);
  activeModel=modelTemplate.scene.clone(true);
  applyMuscleHighlight(activeModel,exercise);
  scene.add(activeModel);
