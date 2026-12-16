@@ -184,6 +184,50 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 .anatomy-credit a{color:#c8f36a;text-decoration:underline}
 @media(max-width:500px){.anatomy-stage{min-height:340px}.anatomy-canvas{height:365px}.anatomy-toolbar{top:9px;left:9px;right:9px}.anatomy-toolbar button{padding:8px 11px}.anatomy-toolbar span{font-size:8px}}
 
+
+/* Complete anatomy viewer redesign */
+.anatomy-experience{margin:20px 0 24px;padding:clamp(15px,2.6vw,25px);border:1px solid #2c3947;border-radius:25px;background:linear-gradient(145deg,#121c27 0%,#0c131d 58%,#111b26 100%);box-shadow:0 20px 55px #0005;overflow:hidden;position:relative}
+.anatomy-experience:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#8ba9c855,transparent)}
+.anatomy-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.anatomy-eyebrow{font-size:9px;letter-spacing:2.3px;font-weight:800;color:#91b7d4}
+.anatomy-heading h3{margin:7px 0 3px!important;color:#f1f6fb!important;font-size:20px!important;letter-spacing:-.4px}
+.anatomy-heading p{margin:0!important;color:#91a2b4!important;font-size:11px!important;line-height:1.8!important}
+.anatomy-original{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 11px;border:1px solid #3b5264;border-radius:999px;background:#172635;color:#c4d6e5;font-size:9px}
+.anatomy-original i,.anatomy-topline>span i{width:7px;height:7px;border-radius:50%;background:#8ec8a3;box-shadow:0 0 12px #8ec8a366;display:inline-block}
+.anatomy-layout{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:14px;align-items:stretch}
+.anatomy-stage{min-width:0;min-height:490px;border:1px solid #35485a;border-radius:20px;background:radial-gradient(ellipse at 50% 43%,#293b4a 0%,#182635 38%,#0d1722 78%);overflow:hidden;position:relative;box-shadow:inset 0 1px #ffffff0c}
+.anatomy-canvas{height:420px;min-height:420px;position:relative;touch-action:none}
+.anatomy-canvas canvas{display:block;width:100%;height:100%;outline:none}
+.anatomy-topline{position:absolute;z-index:2;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.anatomy-topline>span{display:flex;align-items:center;gap:7px;color:#d7e5f0;font-size:9px;letter-spacing:1px;font-weight:700}
+.anatomy-topline small{color:#8298aa;font-size:8px;letter-spacing:1.5px}
+.anatomy-controls{position:absolute;z-index:2;left:14px;right:14px;bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.anatomy-view-buttons{display:flex;gap:5px;padding:4px;border:1px solid #52677988;border-radius:12px;background:#0c1722d9;backdrop-filter:blur(12px);pointer-events:auto}
+.anatomy-view-buttons button{border:0;border-radius:8px;padding:8px 14px;background:transparent;color:#b8c8d6;font:600 10px Alexandria,system-ui;cursor:pointer}
+.anatomy-view-buttons button.active,.anatomy-view-buttons button:focus-visible{background:#d5e5ef;color:#13212c;outline:none}
+.anatomy-drag-hint{color:#b1c1cf;background:#0c1722b8;padding:8px 11px;border-radius:9px;font-size:9px;backdrop-filter:blur(10px)}
+.anatomy-info{padding:20px 17px;border:1px solid #35485a;border-radius:18px;background:linear-gradient(160deg,#1a2937,#121e2a);display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.anatomy-info-label{font-size:9px;letter-spacing:1.1px;color:#89a9c2;font-weight:800}
+.anatomy-info>strong{font-size:15px;line-height:1.9;color:#f0f5fa;margin-top:8px}
+.anatomy-divider{height:1px;width:100%;background:#35485a;margin:19px 0}
+.anatomy-info>p{font-size:12px!important;line-height:2.1!important;color:#d1dce6!important;margin:9px 0 16px!important}
+.anatomy-natural-note{display:flex;align-items:flex-start;gap:8px;padding:11px;border-radius:12px;background:#263a39;border:1px solid #3d5b56;color:#c7ded5;font-size:10px;line-height:1.9}
+.anatomy-natural-note span{color:#8ec8a3;font-size:10px;flex:none}
+.anatomy-gesture{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:9px;color:#93a9bb;font-size:10px;line-height:1.8}
+.anatomy-gesture b{width:28px;height:28px;display:grid;place-items:center;border:1px solid #40596d;border-radius:9px;color:#b8d3e7;font-size:16px;flex:none}
+.anatomy-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#edf5fb;font-size:12px;text-align:center}
+.anatomy-loading small{font-size:10px;color:#9db0c1}
+.anatomy-spinner{width:30px;height:30px;border:2px solid #ffffff22;border-top-color:#b8d5e9;border-radius:50%;animation:anatomy-spin .8s linear infinite}
+.anatomy-error{position:absolute;z-index:3;inset:auto 14px 70px;padding:12px;border:1px solid #735d4d;border-radius:12px;background:#251e1bdc;color:#f0d5c3;font-size:11px;line-height:1.9;text-align:center}
+.anatomy-credit{font-size:9px!important;color:#8294a5!important;line-height:1.8!important;margin:12px 2px 0!important}
+.anatomy-credit a{color:#a8cbe4;text-decoration:underline}
+.anatomy-fallback[hidden],.anatomy-error[hidden]{display:none!important}
+.anatomy-fallback .muscle-map{margin:0;border:0;padding:0;background:transparent}
+.anatomy-fallback .muscle-map-head,.anatomy-fallback .muscle-map-foot{display:none}
+@media(max-width:760px){.anatomy-layout{grid-template-columns:1fr}.anatomy-stage{min-height:440px}.anatomy-canvas{height:375px;min-height:375px}.anatomy-info{padding:15px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}.anatomy-info>strong{grid-column:1/-1;margin:4px 0 0}.anatomy-divider{grid-column:1/-1;margin:13px 0}.anatomy-info>p{grid-column:1/-1;margin:4px 0 12px!important}.anatomy-natural-note{grid-column:1/-1}.anatomy-gesture{grid-column:1/-1;margin-top:10px;padding-top:10px}}
+@media(max-width:430px){.anatomy-experience{padding:13px;border-radius:20px}.anatomy-heading{align-items:flex-start}.anatomy-heading h3{font-size:17px!important}.anatomy-heading p{font-size:10px!important}.anatomy-original{font-size:8px;padding:7px 8px}.anatomy-stage{min-height:410px;border-radius:16px}.anatomy-canvas{height:350px;min-height:350px}.anatomy-topline{top:12px;left:12px;right:12px}.anatomy-controls{left:9px;right:9px;bottom:9px}.anatomy-view-buttons button{padding:8px 11px}.anatomy-drag-hint{font-size:8px;padding:7px}.anatomy-info{padding:13px;border-radius:15px}}
+@media(prefers-reduced-motion:reduce){.anatomy-spinner{animation:none}}
+
 </style>
 </head>
 <body>
@@ -234,10 +278,15 @@ function renderMuscleMapFallback(e){
 }
 
 function renderMuscleMap(e){
- const ar=lang==='ar';
- return '<section class="muscle-map"><div class="muscle-map-head"><div><strong>'+(ar?'العضلات المستهدفة':'Target muscle groups')+'</strong><small>'+(ar?'مجسم تشريحي ثلاثي الأبعاد':'Interactive 3D anatomy')+'</small></div><span class="muscle-key">'+(ar?'الألوان التشريحية الأصلية':'Original anatomical colors')+'</span></div>'+
- '<div class="anatomy-stage"><div class="anatomy-toolbar"><button type="button" onclick="setAnatomyView(\'front\')">'+(ar?'الأمام':'Front')+'</button><button type="button" onclick="setAnatomyView(\'back\')">'+(ar?'الخلف':'Back')+'</button><span>'+(ar?'اسحب للتدوير':'Drag to rotate')+'</span></div><div id="anatomy3d" class="anatomy-canvas"><div class="anatomy-loading"><span class="anatomy-spinner"></span><b>'+(ar?'جاري تحميل المجسم ثلاثي الأبعاد...':'Loading 3D anatomy...')+'</b><small>'+(ar?'قد يستغرق التحميل الأول بضع ثوانٍ':'First load may take a few seconds')+'</small></div></div><div class="anatomy-error" hidden></div></div>'+
- '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس. كل العضلات تظهر بألوانها التشريحية الأصلية بدون تلوين العضلات المستهدفة.':'Rotate with touch or mouse. All muscles keep their original anatomical colors; no target-muscle recoloring is applied.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0). Male model adapted by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0. Educational visualization only.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
+ const ar=lang==='ar',title=ar?'التشريح ثلاثي الأبعاد':'3D ANATOMY';
+ const target=ar?(e.muscle||'العضلات المشاركة في التمرين'):(e.muscleEn||'Muscles involved in this exercise');
+ return '<section class="muscle-map anatomy-experience" aria-label="'+title+'">'+
+ '<div class="anatomy-heading"><div><span class="anatomy-eyebrow">GYM BRO / ANATOMY LAB</span><h3>'+title+'</h3><p>'+(ar?'استكشف العضلات من كل الزوايا':'Explore the muscular system from every angle')+'</p></div><span class="anatomy-original"><i></i>'+(ar?'ألوان طبيعية':'Natural colors')+'</span></div>'+
+ '<div class="anatomy-layout"><div class="anatomy-stage"><div class="anatomy-topline"><span><i></i>'+(ar?'مجسم تفاعلي':'INTERACTIVE MODEL')+'</span><small>360° VIEW</small></div>'+
+ '<div id="anatomy3d" class="anatomy-canvas"><div class="anatomy-loading"><span class="anatomy-spinner"></span><b>'+(ar?'جاري تجهيز المجسم...':'Preparing the anatomy model...')+'</b><small>'+(ar?'التحميل الأول قد يستغرق لحظات':'First load may take a moment')+'</small></div></div>'+
+ '<div class="anatomy-controls"><div class="anatomy-view-buttons"><button type="button" class="active" onclick="setAnatomyView(\'front\')">'+(ar?'الأمام':'Front')+'</button><button type="button" onclick="setAnatomyView(\'back\')">'+(ar?'الخلف':'Back')+'</button></div><span class="anatomy-drag-hint">↔ '+(ar?'اسحب للتدوير':'Drag to rotate')+'</span></div><div class="anatomy-error" hidden></div></div>'+
+ '<aside class="anatomy-info"><span class="anatomy-info-label">'+(ar?'التمرين الحالي':'CURRENT EXERCISE')+'</span><strong>'+(ar?e.ar:e.name)+'</strong><div class="anatomy-divider"></div><span class="anatomy-info-label">'+(ar?'العضلات المشاركة':'MUSCLES INVOLVED')+'</span><p>'+target+'</p><div class="anatomy-natural-note"><span>●</span>'+(ar?'المجسم يعرض الألوان التشريحية الأصلية. أسماء العضلات موضحة هنا بدون تغيير ألوانها.':'Original anatomical colors are preserved. Muscle groups are described here without recoloring the model.')+'</div><div class="anatomy-gesture"><b>↻</b><span>'+(ar?'حرّك بإصبعك أو بالماوس لاستكشاف المجسم.':'Use touch or your mouse to explore the model.')+'</span></div></aside></div>'+
+ '<p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0). Model adapted by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0. Educational visualization only.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
 }
 
 let activeExerciseId=null;
@@ -341,41 +390,29 @@ function setView(side){
 }
 window.setAnatomyView=setView;
 
-function materialFor(mesh,isTarget){
- // Clone the source materials without changing their original colors or surface properties.
- const cloneOne=m=>m.clone();
- mesh.material=Array.isArray(mesh.material)?mesh.material.map(cloneOne):cloneOne(mesh.material);
-}
 function applyMuscleHighlight(root,exercise){
  const muscleGroup=root.getObjectByName('muscles');
  if(!muscleGroup)throw new Error('Muscle layer not found');
  ['skin','skeleton','organs','vessels','nerves'].forEach(name=>{
   const layer=root.getObjectByName(name);if(layer)layer.visible=false;
  });
+ // Preserve all source materials and original anatomical colors.
  muscleGroup.visible=true;
- muscleGroup.traverse(node=>{if(node.isMesh)materialFor(node,false)});
- const groups=EXERCISE_MUSCLES[exercise.id]||EXERCISE_MUSCLES.pushup;
- const applyKeys=(keys,isPrimary)=>keys.forEach(key=>{
-  const part=root.getObjectByName(key);
-  if(part)part.traverse(node=>{if(node.isMesh)materialFor(node,isPrimary)});
- });
- applyKeys(groups.secondary,true);
- applyKeys(groups.primary,true);
 }
 function renderModel(exercise){
  const host=getViewer();if(!host)return;
  disposeViewer();host.innerHTML='';
- scene=new THREE.Scene();scene.background=new THREE.Color('#111a14');
+ scene=new THREE.Scene();scene.background=null;
  const width=Math.max(host.clientWidth,280),height=Math.max(host.clientHeight,320);
  camera=new THREE.PerspectiveCamera(34,width/height,.01,80);
- renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'low-power'});
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
  renderer.setSize(width,height);renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
  host.appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xe7f4e4,0x253126,2.1));
- const keyLight=new THREE.DirectionalLight(0xffffff,2.4);keyLight.position.set(3,4,5);scene.add(keyLight);
- const fillLight=new THREE.DirectionalLight(0xc8f36a,.65);fillLight.position.set(-3,2,-3);scene.add(fillLight);
+ scene.add(new THREE.HemisphereLight(0xeaf3ff,0x26313d,1.65));
+ const keyLight=new THREE.DirectionalLight(0xffffff,2.15);keyLight.position.set(3,4,5);scene.add(keyLight);
+ const fillLight=new THREE.DirectionalLight(0xb9d6eb,.55);fillLight.position.set(-3,2,-3);scene.add(fillLight);
  activeModel=modelTemplate.scene.clone(true);
  applyMuscleHighlight(activeModel,exercise);
  scene.add(activeModel);
