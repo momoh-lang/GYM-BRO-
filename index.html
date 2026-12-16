@@ -148,7 +148,7 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 .muscle-map-head strong{display:block;color:#f2f7ee;font-size:14px}
 .muscle-map-head small{display:block;color:#94a493;font-size:10px;margin-top:4px}
 .muscle-key{display:flex;align-items:center;gap:6px;color:#b6c4b3;font-size:9px;white-space:nowrap}
-.muscle-key i{width:9px;height:9px;background:#c8f36a;border-radius:50%;box-shadow:0 0 10px #c8f36a80}
+.muscle-key i{width:9px;height:9px;background:#c8f36a;border-radius:50%;box-shadow:0 0 10px #c8f36a80}.muscle-key i.secondary-key{background:#f0b65a;box-shadow:0 0 10px #f0b65a70}
 .anatomy-views{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .anatomy-panel{min-width:0;text-align:center;background:radial-gradient(ellipse at 50% 40%,#28392d,#111a14 72%);border:1px solid #2c3b30;border-radius:15px;padding:8px 5px 10px}
 .anatomy-panel svg{display:block;width:100%;height:260px;max-width:210px;margin:auto}
@@ -201,12 +201,12 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 <div class="detail" id="detail" role="dialog" aria-modal="true"><div class="sheet"><div class="sheet-top"><span class="eyebrow">GYM BRO • EXERCISE GUIDE</span><button class="close" id="close">✕</button></div><div id="detailContent"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const exercises=[
-{id:'chest-press',videoAr:'pLofEAcfsO8',videoEn:'P8Hx90LdGH4',cat:'chest',name:'Chest Press Machine',ar:'ضغط الصدر على الجهاز',muscle:'الصدر، والترايسبس والكتف الأمامي كمساعدة',muscleEn:'Chest, with triceps and front shoulders assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=900&q=80',alt:'معدات تمرين في صالة رياضية',equipment:'جهاز ضغط الصدر',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/dumbbell-bench-press.mp4',videoAlt:true,setup:'اضبط ارتفاع المقعد بحيث تكون المقابض بمحاذاة منتصف الصدر تقريبًا. اجعل ظهرك ملاصقًا للمسند وقدميك ثابتتين.',move:'ادفع المقابض للأمام بهدوء حتى تقترب الذراعان من الاستقامة دون قفل الكوع.',return:'ارجع ببطء وتحكم حتى تشعر بتمدد مريح في الصدر. لا تدع الأوزان ترتطم.',setupEn:'Adjust the seat so handles line up around mid-chest. Keep your back supported and feet planted.',moveEn:'Press forward smoothly until your arms are almost straight. Do not lock your elbows.',returnEn:'Return slowly with control. Do not let the weight plates slam.'},
-{id:'lat-pulldown',videoArSearch:'شرح تمرين السحب الأمامي Lat Pulldown بالعربي مدرب',videoEn:'SALxEARiMkw',cat:'back',name:'Lat Pulldown',ar:'سحب أمامي للظهر',muscle:'عضلات الظهر العريضة والبايسبس كمساعدة',muscleEn:'Latissimus dorsi, with biceps assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',alt:'معدات وأجهزة تدريب',equipment:'جهاز سحب علوي',setup:'اضبط وسادة الفخذ لتثبت رجليك. امسك البار أوسع قليلًا من الكتفين واجلس مستقيمًا.',move:'اسحب البار أمام جسمك باتجاه أعلى الصدر مع توجيه الكوعين لأسفل.',return:'ارفع البار ببطء حتى تمتد الذراعان دون رفع الكتفين بعنف. لا تسحب خلف الرقبة.',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/lat-pull-down.mp4',setupEn:'Secure your thighs under the pad. Grip slightly wider than shoulders and sit tall.',moveEn:'Pull the bar in front of you toward your upper chest, driving elbows down.',returnEn:'Let the bar rise slowly. Avoid pulling behind your neck.',videoUrl:'https://www.youtube.com/watch?v=c5LkcjEeNlo&t=265s'},
-{id:'leg-press',videoArSearch:'شرح تمرين جهاز ضغط الأرجل Leg Press بالعربي مدرب',videoEn:'cDGOn-yfKJA',cat:'legs',name:'Leg Press',ar:'ضغط الأرجل',muscle:'عضلات الفخذ الأمامية والأرداف والخلفية',muscleEn:'Quadriceps, glutes and hamstrings',level:'مبتدئ',image:'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=900&q=80',alt:'تمرين مقاومة في الجيم',equipment:'جهاز ضغط الأرجل',setup:'اجلس وظهرك على المسند، وضع القدمين بعرض الكتفين تقريبًا في منتصف المنصة.',move:'ادفع المنصة بقدميك مع إبقاء الركبتين في اتجاه أصابع القدم.',return:'اثنِ الركبتين ببطء إلى مدى مريح مع بقاء أسفل الظهر ملاصقًا للمسند. لا تنزل لدرجة التفاف الظهر.',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-press.mp4',setupEn:'Sit with your back supported and feet about shoulder-width apart on the platform.',moveEn:'Push through your feet, keeping knees tracking in line with toes.',returnEn:'Bend knees slowly within a comfortable range while keeping your back supported.',videoUrl:'https://www.youtube.com/watch?v=c5LkcjEeNlo&t=60s'},
-{id:'shoulder-press',videoAr:'aoTThR0_Quc',videoEn:'Wqq43dKW1TU',cat:'shoulders',name:'Shoulder Press Machine',ar:'ضغط الكتف بالجهاز',muscle:'الكتف الأمامي والجانبي والترايسبس',muscleEn:'Front and side deltoids, triceps',level:'مبتدئ',image:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80',alt:'أوزان ومعدات رياضية',equipment:'جهاز ضغط الكتف',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/military-press.mp4',videoAlt:true,setup:'اضبط المقعد بحيث تكون المقابض قرب مستوى الكتفين. اسند ظهرك وحافظ على القدمين ثابتتين.',move:'ادفع لأعلى بسلاسة دون تقويس أسفل الظهر.',return:'انزل ببطء حتى مستوى مريح قرب الكتفين. لا تنزل أكثر إذا سبب ذلك انزعاجًا.',setupEn:'Set handles near shoulder level. Support your back and keep feet planted.',moveEn:'Press upward smoothly without arching your lower back.',returnEn:'Lower slowly to a comfortable position near shoulder level.'},
-{id:'biceps-curl',videoAr:'xagbmy2',videoArPlatform:'dailymotion',videoEn:'in7PaeYlhrM',cat:'arms',name:'Dumbbell Biceps Curl',ar:'بايسبس بالدمبل',muscle:'العضلة ذات الرأسين في الذراع',muscleEn:'Biceps',level:'مبتدئ',image:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80',alt:'دمبل للتمرين',equipment:'زوج دمبل',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/standing-barbell-curl.mp4',videoAlt:true,setup:'قف باستقامة وامسك دمبل خفيفًا بجانب كل جسمك، واجعل الكوع قريبًا من الجذع.',move:'اثنِ الكوع وارفع الدمبل دون تحريك الكتف أو تأرجح الجسم.',return:'انزل ببطء حتى تمتد الذراع بشكل مريح مع التحكم في الوزن.',setupEn:'Stand tall holding light dumbbells by your sides. Keep elbows near your torso.',moveEn:'Curl by bending your elbows without swinging your body.',returnEn:'Lower slowly with control to a comfortable arm extension.'},
-{id:'pushup',videoArSearch:'شرح تمرين الضغط Push Up بالعربي مدرب',videoEn:'mECzqUIDWfU',cat:'home',name:'Push-up',ar:'ضغط أرضي',muscle:'الصدر والكتف الأمامي والترايسبس',muscleEn:'Chest, front shoulders and triceps',level:'مبتدئ',videoFile:'https://upload.wikimedia.org/wikipedia/commons/1/18/Muscle_Strengthening_at_Home_-_Push-ups.webm',videoCredit:'CDC — public domain (U.S. federal government work)',image:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',alt:'تمارين وزن الجسم',equipment:'وزن الجسم / الأرض',setup:'ضع يديك على الأرض أوسع قليلًا من الكتفين. يمكن البدء على الركبتين أو على حائط لتسهيل الحركة.',move:'حافظ على الجسم في خط واحد وانزل ببطء مع ثني الكوعين.',return:'ادفع الأرض للعودة دون ترك أسفل الظهر يهبط.',setupEn:'Place hands slightly wider than shoulders. Start on knees or against a wall to make it easier.',moveEn:'Keep your body aligned and lower slowly by bending your elbows.',returnEn:'Push the floor away while keeping your hips aligned.'}
+{id:'chest-press',videoAr:'pLofEAcfsO8',videoEnSearch:'machine chest press exercise demonstration trainer English',cat:'chest',name:'Chest Press Machine',ar:'ضغط الصدر على الجهاز',muscle:'الصدر، والترايسبس والكتف الأمامي كمساعدة',muscleEn:'Chest, with triceps and front shoulders assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=900&q=80',alt:'معدات تمرين في صالة رياضية',equipment:'جهاز ضغط الصدر',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/dumbbell-bench-press.mp4',videoAlt:true,setup:'اضبط ارتفاع المقعد بحيث تكون المقابض بمحاذاة منتصف الصدر تقريبًا. اجعل ظهرك ملاصقًا للمسند وقدميك ثابتتين.',move:'ادفع المقابض للأمام بهدوء حتى تقترب الذراعان من الاستقامة دون قفل الكوع.',return:'ارجع ببطء وتحكم حتى تشعر بتمدد مريح في الصدر. لا تدع الأوزان ترتطم.',setupEn:'Adjust the seat so handles line up around mid-chest. Keep your back supported and feet planted.',moveEn:'Press forward smoothly until your arms are almost straight. Do not lock your elbows.',returnEn:'Return slowly with control. Do not let the weight plates slam.'},
+{id:'lat-pulldown',videoArSearch:'شرح تمرين السحب الأمامي Lat Pulldown بالعربي مدرب',videoEn:'SALxEARiMkw',cat:'back',name:'Lat Pulldown',ar:'سحب أمامي للظهر',muscle:'العضلات العريضة في الظهر، والبايسبس وعضلات الساعد كمساعدة',muscleEn:'Latissimus dorsi, with the biceps and forearms assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',alt:'معدات وأجهزة تدريب',equipment:'جهاز سحب علوي',setup:'اضبط وسادة الفخذ لتثبت رجليك. امسك البار أوسع قليلًا من الكتفين واجلس مستقيمًا.',move:'اسحب البار أمام جسمك باتجاه أعلى الصدر مع توجيه الكوعين لأسفل.',return:'ارفع البار ببطء حتى تمتد الذراعان دون رفع الكتفين بعنف. لا تسحب خلف الرقبة.',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/lat-pull-down.mp4',setupEn:'Secure your thighs under the pad. Grip slightly wider than shoulders and sit tall.',moveEn:'Pull the bar in front of you toward your upper chest, driving elbows down.',returnEn:'Let the bar rise slowly. Avoid pulling behind your neck.',videoUrl:'https://www.youtube.com/watch?v=c5LkcjEeNlo&t=265s'},
+{id:'leg-press',videoArSearch:'شرح تمرين جهاز ضغط الأرجل Leg Press بالعربي مدرب',videoEnSearch:'leg press exercise demonstration trainer English',cat:'legs',name:'Leg Press',ar:'ضغط الأرجل',muscle:'عضلات الفخذ الأمامية والأرداف والخلفية',muscleEn:'Quadriceps, glutes and hamstrings',level:'مبتدئ',image:'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=900&q=80',alt:'تمرين مقاومة في الجيم',equipment:'جهاز ضغط الأرجل',setup:'اجلس وظهرك على المسند، وضع القدمين بعرض الكتفين تقريبًا في منتصف المنصة.',move:'ادفع المنصة بقدميك مع إبقاء الركبتين في اتجاه أصابع القدم.',return:'اثنِ الركبتين ببطء إلى مدى مريح مع بقاء أسفل الظهر ملاصقًا للمسند. لا تنزل لدرجة التفاف الظهر.',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-press.mp4',setupEn:'Sit with your back supported and feet about shoulder-width apart on the platform.',moveEn:'Push through your feet, keeping knees tracking in line with toes.',returnEn:'Bend knees slowly within a comfortable range while keeping your back supported.',videoUrl:'https://www.youtube.com/watch?v=c5LkcjEeNlo&t=60s'},
+{id:'shoulder-press',videoAr:'-IUaQyL0EIQ',videoEn:'Wqq43dKW1TU',cat:'shoulders',name:'Shoulder Press Machine',ar:'ضغط الكتف بالجهاز',muscle:'الكتف الأمامي والجانبي والترايسبس',muscleEn:'Front and side deltoids, triceps',level:'مبتدئ',image:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80',alt:'أوزان ومعدات رياضية',equipment:'جهاز ضغط الكتف',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/military-press.mp4',videoAlt:true,setup:'اضبط المقعد بحيث تكون المقابض قرب مستوى الكتفين. اسند ظهرك وحافظ على القدمين ثابتتين.',move:'ادفع لأعلى بسلاسة دون تقويس أسفل الظهر.',return:'انزل ببطء حتى مستوى مريح قرب الكتفين. لا تنزل أكثر إذا سبب ذلك انزعاجًا.',setupEn:'Set handles near shoulder level. Support your back and keep feet planted.',moveEn:'Press upward smoothly without arching your lower back.',returnEn:'Lower slowly to a comfortable position near shoulder level.'},
+{id:'biceps-curl',videoAr:'xagbkiq',videoArPlatform:'dailymotion',videoEn:'in7PaeYlhrM',cat:'arms',name:'Dumbbell Biceps Curl',ar:'بايسبس بالدمبل',muscle:'العضلة ذات الرأسين (البايسبس)، وعضلات الساعد كمساعدة',muscleEn:'Biceps brachii, with the forearm muscles assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80',alt:'دمبل للتمرين',equipment:'زوج دمبل',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/standing-barbell-curl.mp4',videoAlt:true,setup:'قف باستقامة وامسك دمبل خفيفًا بجانب جسمك، واجعل الكوع قريبًا من الجذع.',move:'اثنِ الكوع وارفع الدمبل دون تحريك الكتف أو تأرجح الجسم.',return:'انزل ببطء حتى تمتد الذراع بشكل مريح مع التحكم في الوزن.',setupEn:'Stand tall holding light dumbbells by your sides. Keep elbows near your torso.',moveEn:'Curl by bending your elbows without swinging your body.',returnEn:'Lower slowly with control to a comfortable arm extension.'},
+{id:'pushup',videoArSearch:'شرح تمرين الضغط Push Up بالعربي مدرب',videoEn:'mECzqUIDWfU',cat:'home',name:'Push-up',ar:'ضغط أرضي',muscle:'الصدر والكتف الأمامي والترايسبس',muscleEn:'Chest, front shoulders and triceps',level:'مبتدئ',videoFile:'https://upload.wikimedia.org/wikipedia/commons/1/18/Muscle_Strengthening_at_Home_-_Push-ups.webm',videoCredit:'CDC — public domain (U.S. federal government work)',image:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',alt:'تمارين وزن الجسم',equipment:'وزن الجسم / الأرض',setup:'ضع يديك على الأرض أوسع قليلًا من الكتفين. يمكن البدء على الركبتين أو على حائط لتسهيل الحركة.',move:'حافظ على جسمك في خط مستقيم، واثنِ الكوعين بزاوية مريحة قريبة من الجذع أثناء النزول.',return:'ادفع الأرض للعودة دون ترك أسفل الظهر يهبط.',setupEn:'Place hands slightly wider than shoulders. Start on knees or against a wall to make it easier.',moveEn:'Keep your body in a straight line and lower under control, with elbows at a comfortable angle close to your torso.',returnEn:'Push the floor away while keeping your hips aligned.'}
 ];
 let lang='ar',filter='all';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('gym-bro-favorites')||'[]'))}catch{}
 const $=s=>document.querySelector(s);
@@ -235,9 +235,9 @@ function renderMuscleMapFallback(e){
 
 function renderMuscleMap(e){
  const ar=lang==='ar';
- return '<section class="muscle-map"><div class="muscle-map-head"><div><strong>'+(ar?'العضلات المستهدفة':'Target muscle groups')+'</strong><small>'+(ar?'مجسم تشريحي ثلاثي الأبعاد':'Interactive 3D anatomy')+'</small></div><span class="muscle-key"><i></i>'+(ar?'العضلة المستهدفة':'Target muscles')+'</span></div>'+
+ return '<section class="muscle-map"><div class="muscle-map-head"><div><strong>'+(ar?'العضلات المستهدفة':'Target muscle groups')+'</strong><small>'+(ar?'مجسم تشريحي ثلاثي الأبعاد':'Interactive 3D anatomy')+'</small></div><span class="muscle-key"><i></i>'+(ar?'أساسية':'Primary')+' <i class="secondary-key"></i>'+(ar?'مساعدة':'Assisting')+'</span></div>'+
  '<div class="anatomy-stage"><div class="anatomy-toolbar"><button type="button" onclick="setAnatomyView(\'front\')">'+(ar?'الأمام':'Front')+'</button><button type="button" onclick="setAnatomyView(\'back\')">'+(ar?'الخلف':'Back')+'</button><span>'+(ar?'اسحب للتدوير':'Drag to rotate')+'</span></div><div id="anatomy3d" class="anatomy-canvas"><div class="anatomy-loading"><span class="anatomy-spinner"></span><b>'+(ar?'جاري تحميل المجسم ثلاثي الأبعاد...':'Loading 3D anatomy...')+'</b><small>'+(ar?'قد يستغرق التحميل الأول بضع ثوانٍ':'First load may take a few seconds')+'</small></div></div><div class="anatomy-error" hidden></div></div>'+
- '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس، واستخدم زري الأمام والخلف. اللون الأخضر يوضح العضلات المرتبطة بالتمرين.':'Rotate with touch or mouse. Use Front and Back to change the view. Green marks the muscles involved.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0); female organs: Human Reference Atlas, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
+ '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس. الأخضر يوضح العضلات الأساسية، والبرتقالي العضلات المساعدة. التلوين تقريبي لمجموعات عضلية.':'Rotate with touch or mouse. Green marks primary muscles; amber marks assisting groups. Highlights are approximate muscle groups, not a measurement of muscle activation.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0); female organs: Human Reference Atlas, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
 }
 
 let activeExerciseId=null;
@@ -247,9 +247,9 @@ function openExercise(id){
  const searchQuery=ar?e.videoArSearch:e.videoEnSearch;
  const videoSource=videoId?(ar&&e.videoArPlatform==='dailymotion'?'https://www.dailymotion.com/embed/video/'+videoId:'https://www.youtube-nocookie.com/embed/'+videoId+'?rel=0'):'';
  const videoMarkup=videoId
- ? '<h3>'+(ar?'شرح بالفيديو — مدرب حقيقي':'Video tutorial — real trainer')+'</h3><div class="video-frame"><iframe src="'+videoSource+'" title="'+(ar?'شرح التمرين':'Exercise tutorial')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="video-note">'+(ar?'الفيديو باللغة العربية.':'Video in English.')+'</p>'
+ ? '<h3>'+(ar?'شرح بالفيديو':'Video tutorial')+'</h3><div class="video-frame"><iframe src="'+videoSource+'" title="'+(ar?'شرح التمرين':'Exercise tutorial')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="video-note">'+(ar?'فيديو شرح باللغة العربية.':'Demonstration video in English.')+'</p>'
  : searchQuery
- ? '<h3>'+(ar?'شرح عربي بالفيديو':'English video tutorial')+'</h3><a class="primary video-link" href="https://www.youtube.com/results?search_query='+encodeURIComponent(searchQuery)+'" target="_blank" rel="noopener noreferrer">'+(ar?'▶ ابحث عن شرح عربي':'▶ Find an English demonstration')+'</a><p class="video-note">'+(ar?'لم أجد فيديو عربيًا محددًا موثوقًا لهذا التمرين بعد؛ يفتح لك نتائج البحث باللغة العربية.':'A specific verified English video is not selected yet; this opens relevant English results.')+'</p>'
+ ? '<h3>'+(ar?'شرح عربي بالفيديو':'English video tutorial')+'</h3><a class="primary video-link" href="https://www.youtube.com/results?search_query='+encodeURIComponent(searchQuery)+'" target="_blank" rel="noopener noreferrer">'+(ar?'▶ ابحث عن شرح عربي':'▶ Find an English demonstration')+'</a><p class="video-note">'+(ar?'لا يوجد فيديو محدد تم التحقق منه لهذا التمرين بعد؛ يفتح لك نتائج بحث عربية.':'No individual video has been verified for this exercise yet; this opens English search results.')+'</p>'
  : '<h3>'+(ar?'الفيديو غير متاح حاليًا':'Video coming soon')+'</h3>';
  $('#detailContent').innerHTML='<h2>'+(ar?e.ar:e.name)+'</h2><img class="detail-img" src="'+e.image+'" alt="'+e.alt+'"><div class="equipment-line"><b>'+(ar?'الأداة:':'Equipment:')+'</b><span>'+(e.equipment||'—')+'</span></div><p><b>'+(ar?'العضلات المستهدفة':'Target muscles')+':</b> '+(ar?e.muscle:e.muscleEn)+'</p>'+renderMuscleMap(e)+'<h3>'+(ar?'طريقة الأداء خطوة بخطوة':'Step-by-step technique')+'</h3><div class="steps"><div class="step"><b>01 · '+(ar?'اضبط وضعك':'SET UP')+'</b><p>'+(ar?e.setup:e.setupEn)+'</p></div><div class="step"><b>02 · '+(ar?'نفّذ الحركة':'MOVE')+'</b><p>'+(ar?e.move:e.moveEn)+'</p></div><div class="step"><b>03 · '+(ar?'ارجع بتحكم':'RETURN')+'</b><p>'+(ar?e.return:e.returnEn)+'</p></div></div>'+videoMarkup+'<p>'+(ar?'ابدأ بمقاومة خفيفة ومريحة، واطلب من مدرب الجيم التأكد من ضبط الجهاز والتكنيك أول مرة.':'Start with light, comfortable resistance. Ask a gym coach to check the setup and technique the first time.')+'</p>';
  $('#detail').classList.add('open');
@@ -291,15 +291,15 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const MODEL_URL='https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-male.glb';
-const MUSCLE_TARGETS={
- chest:['chest_muscles_l','chest_muscles_r','deltoid_l','deltoid_r','upper_arm_muscles_l','upper_arm_muscles_r'],
- back:['back_muscles_l','back_muscles_r','trapezius_l','trapezius_r'],
- legs:['quadriceps_l','quadriceps_r','hamstrings_l','hamstrings_r','gluteal_l','gluteal_r','calf_l','calf_r'],
- shoulders:['deltoid_l','deltoid_r','shoulder_muscles_l','shoulder_muscles_r','trapezius_l','trapezius_r','rotator_cuff_l','rotator_cuff_r'],
- arms:['upper_arm_muscles_l','upper_arm_muscles_r','forearm_muscles_l','forearm_muscles_r'],
- home:['chest_muscles_l','chest_muscles_r','deltoid_l','deltoid_r','upper_arm_muscles_l','upper_arm_muscles_r']
+const EXERCISE_MUSCLES={
+ 'chest-press':{primary:['chest_muscles_l','chest_muscles_r'],secondary:['deltoid_l','deltoid_r','upper_arm_muscles_l','upper_arm_muscles_r']},
+ 'lat-pulldown':{primary:['back_muscles_l','back_muscles_r'],secondary:['trapezius_l','trapezius_r','upper_arm_muscles_l','upper_arm_muscles_r','forearm_muscles_l','forearm_muscles_r']},
+ 'leg-press':{primary:['quadriceps_l','quadriceps_r'],secondary:['gluteal_l','gluteal_r','hamstrings_l','hamstrings_r']},
+ 'shoulder-press':{primary:['deltoid_l','deltoid_r'],secondary:['shoulder_muscles_l','shoulder_muscles_r','upper_arm_muscles_l','upper_arm_muscles_r']},
+ 'biceps-curl':{primary:['upper_arm_muscles_l','upper_arm_muscles_r'],secondary:['forearm_muscles_l','forearm_muscles_r']},
+ 'pushup':{primary:['chest_muscles_l','chest_muscles_r'],secondary:['deltoid_l','deltoid_r','upper_arm_muscles_l','upper_arm_muscles_r']}
 };
-let modelTemplate=null,renderer=null,scene=null,camera=null,controls=null,resizeObserver=null,activeModel=null,centerPoint=null,viewDistance=3.8;
+let modelTemplate=null,modelLoadPromise=null,anatomyRequestId=0,renderer=null,scene=null,camera=null,controls=null,resizeObserver=null,activeModel=null,centerPoint=null,viewDistance=3.8;
 
 function getViewer(){return document.getElementById('anatomy3d')}
 function setLoading(message){
@@ -343,7 +343,7 @@ window.setAnatomyView=setView;
 function materialFor(mesh,isTarget){
  const cloneOne=m=>{
   const material=m.clone();
-  if(material.color)material.color.set(isTarget?'#c8f36a':'#a96e69');
+  if(material.color)material.color.set(isTarget?'#c8f36a':'#f0b65a');
   if(material.emissive){material.emissive.set(isTarget?'#426d16':'#000000');material.emissiveIntensity=isTarget?.42:0}
   material.roughness=.78;
   material.metalness=0;
@@ -359,11 +359,13 @@ function applyMuscleHighlight(root,exercise){
  });
  muscleGroup.visible=true;
  muscleGroup.traverse(node=>{if(node.isMesh)materialFor(node,false)});
- const keys=MUSCLE_TARGETS[exercise.cat]||MUSCLE_TARGETS.home;
- keys.forEach(key=>{
+ const groups=EXERCISE_MUSCLES[exercise.id]||EXERCISE_MUSCLES.pushup;
+ const applyKeys=(keys,isPrimary)=>keys.forEach(key=>{
   const part=root.getObjectByName(key);
-  if(part)part.traverse(node=>{if(node.isMesh)materialFor(node,true)});
+  if(part)part.traverse(node=>{if(node.isMesh)materialFor(node,isPrimary)});
  });
+ applyKeys(groups.secondary,false);
+ applyKeys(groups.primary,true);
 }
 function renderModel(exercise){
  const host=getViewer();if(!host)return;
@@ -404,6 +406,7 @@ function renderModel(exercise){
  renderer.render(scene,camera);
 }
 async function loadAnatomy(exercise){
+ const requestId=++anatomyRequestId;
  const host=getViewer();if(!host)return;
  const stage=document.querySelector('.anatomy-stage');
  const fallback=document.querySelector('.anatomy-fallback');
@@ -414,10 +417,10 @@ async function loadAnatomy(exercise){
  setLoading(document.documentElement.lang==='ar'?'جاري تحميل المجسم...':'Loading the 3D model...');
  try{
   if(!modelTemplate){
-   const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-   modelTemplate=await loader.loadAsync(MODEL_URL);
+   if(!modelLoadPromise){const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);modelLoadPromise=loader.loadAsync(MODEL_URL)}
+   try{modelTemplate=await modelLoadPromise}catch(error){modelLoadPromise=null;throw error}
   }
-  if(!document.getElementById('anatomy3d'))return;
+  if(requestId!==anatomyRequestId||!document.getElementById('anatomy3d'))return;
   renderModel(exercise);
  }catch(err){
   console.error('GYM BRO 3D anatomy:',err);
@@ -425,7 +428,7 @@ async function loadAnatomy(exercise){
  }
 }
 window.addEventListener('gymbro:anatomy',event=>loadAnatomy(event.detail.exercise));
-window.addEventListener('gymbro:anatomy-close',disposeViewer);
+window.addEventListener('gymbro:anatomy-close',()=>{anatomyRequestId++;disposeViewer()});
 if('serviceWorker'in navigator){
  navigator.serviceWorker.ready.then(reg=>reg.active?.postMessage({type:'CACHE_ANATOMY_ASSETS'})).catch(()=>{});
 }
