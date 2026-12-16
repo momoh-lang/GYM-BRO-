@@ -237,7 +237,7 @@ function renderMuscleMap(e){
  const ar=lang==='ar';
  return '<section class="muscle-map"><div class="muscle-map-head"><div><strong>'+(ar?'العضلات المستهدفة':'Target muscle groups')+'</strong><small>'+(ar?'مجسم تشريحي ثلاثي الأبعاد':'Interactive 3D anatomy')+'</small></div><span class="muscle-key"><i></i>'+(ar?'أساسية':'Primary')+' <i class="inactive-key"></i>'+(ar?'باقي العضلات':'Other muscles')+'</span></div>'+
  '<div class="anatomy-stage"><div class="anatomy-toolbar"><button type="button" onclick="setAnatomyView(\'front\')">'+(ar?'الأمام':'Front')+'</button><button type="button" onclick="setAnatomyView(\'back\')">'+(ar?'الخلف':'Back')+'</button><span>'+(ar?'اسحب للتدوير':'Drag to rotate')+'</span></div><div id="anatomy3d" class="anatomy-canvas"><div class="anatomy-loading"><span class="anatomy-spinner"></span><b>'+(ar?'جاري تحميل المجسم ثلاثي الأبعاد...':'Loading 3D anatomy...')+'</b><small>'+(ar?'قد يستغرق التحميل الأول بضع ثوانٍ':'First load may take a few seconds')+'</small></div></div><div class="anatomy-error" hidden></div></div>'+
- '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس. العضلات الفاتحة هي المشاركة في التمرين، والغامقة هي باقي العضلات. التحديد تقريبي لمجموعات عضلية.':'Rotate with touch or mouse. Light muscles are involved in the exercise; dark muscles are the other groups. Group boundaries are approximate.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0). Male model adapted by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0. Educational visualization only.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
+ '<p class="muscle-map-foot">'+(ar?'لفّ المجسم بإصبعك أو بالماوس. العضلات الفاتحة هي المشاركة في التمرين، وباقي العضلات تظهر بلونها الطبيعي. التحديد تقريبي لمجموعات عضلية.':'Rotate with touch or mouse. Light muscles are involved in the exercise; all other muscles keep their natural anatomical color. Group boundaries are approximate.')+'</p><p class="anatomy-credit">Anatomy: BodyParts3D © DBCLS (CC BY 4.0). Male model adapted by <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">open-anatomy-3d</a>, CC BY 4.0. Educational visualization only.</p><div class="anatomy-fallback" hidden>'+renderMuscleMapFallback(e)+'</div></section>';
 }
 
 let activeExerciseId=null;
@@ -344,8 +344,9 @@ window.setAnatomyView=setView;
 function materialFor(mesh,isTarget){
  const cloneOne=m=>{
   const material=m.clone();
-  if(material.color)material.color.set(isTarget?'#d8f7a0':'#263229');
-  if(material.emissive){material.emissive.set(isTarget?'#6b9d2e':'#000000');material.emissiveIntensity=isTarget?.5:0}
+  // Keep the model's original anatomical muscle color unless this group is involved.
+  if(isTarget && material.color)material.color.set('#d8f7a0');
+  if(isTarget && material.emissive){material.emissive.set('#6b9d2e');material.emissiveIntensity=.5}
   material.transparent=false;
   material.opacity=1;
   material.roughness=.78;
