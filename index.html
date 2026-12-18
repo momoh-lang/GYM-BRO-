@@ -56,6 +56,11 @@ body{background:#f3f4ef;color:#171b16;font-family:Alexandria,system-ui,sans-seri
 @media(max-width:500px){.quick-stats{gap:7px}.quick-stats>div{padding:11px 8px;gap:7px;flex-direction:column;align-items:flex-start}.quick-stats span{font-size:9px}}
 @media(max-width:370px){.grid{grid-template-columns:1fr}.thumb{height:180px}}
 
+
+/* Search and library feedback */
+.result-count{margin:0 2px 12px;color:#9eab9d;font-size:10px;line-height:1.8}
+.card[role="button"]:focus-visible,.fav:focus-visible,.chip:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
 /* GYM BRO — premium performance redesign */
 :root{color-scheme:dark;--bg:#090d0b;--panel:#111915;--panel2:#18221b;--line:#26342a;--text:#f2f6ef;--muted:#9aa99a;--lime:#c8f36a;--lime2:#a8d94d}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -246,6 +251,7 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 <div class="section-head" id="library"><div><h2 data-ar="مكتبة التمارين" data-en="Exercise library">مكتبة التمارين</h2><p data-ar="اختار التمرين واضغط عليه للتفاصيل" data-en="Tap an exercise to see its guide">اختار التمرين واضغط عليه للتفاصيل</p></div></div>
 <input class="search" id="search" placeholder="ابحث عن تمرين أو عضلة..." aria-label="بحث">
 <div class="filters" id="filters"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="chest">صدر</button><button class="chip" data-filter="back">ظهر</button><button class="chip" data-filter="legs">رجل</button><button class="chip" data-filter="shoulders">كتف</button><button class="chip" data-filter="arms">ذراع</button><button class="chip" data-filter="home">منزلي</button><button class="chip" data-filter="favorites">★ المفضلة</button></div>
+<p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="exerciseGrid"></div>
 <p class="notice">مهم: الصور التوضيحية قد تحتاج اتصالًا بالإنترنت. ابدأ بأوزان خفيفة ومريحة، واضبط الجهاز على مقاس جسمك، واطلب مساعدة مدرب عند عدم التأكد من الحركة. توقف إذا شعرت بألم.</p>
 </div>
@@ -271,7 +277,17 @@ const exercises=[
 ];
 let lang='ar',filter='all';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('gym-bro-favorites')||'[]'))}catch{}
 const $=s=>document.querySelector(s);
-function render(){const q=$('#search').value.trim().toLowerCase();const items=exercises.filter(e=>(filter==='all'||(filter==='favorites'?favorites.has(e.id):e.cat===filter))&&(!q||[e.name,e.ar,e.muscle,e.muscleEn].join(' ').toLowerCase().includes(q)));$('#exerciseGrid').innerHTML=items.length?items.map(e=>`<article class="card" tabindex="0" role="button" onclick="openExercise('${e.id}')" onkeydown="if(event.key==='Enter')openExercise('${e.id}')"><div class="thumb"><img loading="lazy" src="${e.image}" alt="${e.alt}" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#34402c,#151a16)';"><button class="fav ${favorites.has(e.id)?'active':''}" type="button" aria-label="Favorite" aria-pressed="${favorites.has(e.id)}" onclick="toggleFavorite(event,'${e.id}')">${favorites.has(e.id)?'★':'☆'}</button><span class="tag">${lang==='ar'?'مبتدئ':'Beginner'}</span></div><div class="card-body"><h3>${lang==='ar'?e.ar:e.name}</h3><p>${lang==='ar'?e.muscle:e.muscleEn}</p><div class="card-foot"><span>${lang==='ar'?'عرض الشرح':'View guide'}</span><span>↗</span></div></div></article>`).join(''):`<div class="empty">${lang==='ar'?'مفيش نتائج. جرّب كلمة تانية.':'No results. Try another search.'}</div>`}
+function render(){
+ const q=$('#search').value.trim().toLocaleLowerCase();
+ const items=exercises.filter(e=>{
+  const categoryMatch=filter==='all'||(filter==='favorites'?favorites.has(e.id):e.cat===filter);
+  const searchable=[e.name,e.ar,e.muscle,e.muscleEn,e.equipment,e.alt,e.cat].filter(Boolean).join(' ').toLocaleLowerCase();
+  return categoryMatch&&(!q||searchable.includes(q));
+ });
+ const count=$('#resultCount');
+ if(count)count.textContent=lang==='ar'?('عرض '+items.length+' من '+exercises.length+' تمرين'):(`Showing ${items.length} of ${exercises.length} exercises`);
+ $('#exerciseGrid').innerHTML=items.length?items.map(e=>`<article class="card" tabindex="0" role="button" aria-label="${lang==='ar'?e.ar:e.name}" onclick="openExercise('${e.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openExercise('${e.id}')}"><div class="thumb"><img loading="lazy" src="${e.image}" alt="${e.alt}" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#34402c,#151a16)';"><button class="fav ${favorites.has(e.id)?'active':''}" type="button" aria-label="${lang==='ar'?'إضافة إلى المفضلة':'Add to favorites'}" aria-pressed="${favorites.has(e.id)}" onclick="toggleFavorite(event,'${e.id}')">${favorites.has(e.id)?'★':'☆'}</button><span class="tag">${lang==='ar'?'مبتدئ':'Beginner'}</span></div><div class="card-body"><h3>${lang==='ar'?e.ar:e.name}</h3><p>${lang==='ar'?e.muscle:e.muscleEn}</p><div class="card-foot"><span>${lang==='ar'?'عرض الشرح':'View guide'}</span><span>↗</span></div></div></article>`).join(''):`<div class="empty">${lang==='ar'?(filter==='favorites'?'لسه مفيش تمارين في المفضلة. اضغط ☆ على أي تمرين لإضافته.':'مفيش نتائج. جرّب اسم التمرين أو الجهاز أو العضلة.'):(filter==='favorites'?'No favorites yet. Tap ☆ on an exercise to save it.':'No results. Try an exercise, machine or muscle name.')}</div>`;
+}
 function toggleFavorite(event,id){event.stopPropagation();if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('gym-bro-favorites',JSON.stringify([...favorites]))}catch{}render();if(filter==='favorites'&&!favorites.size)showToast(lang==='ar'?'تم حذف آخر تمرين من المفضلة':'Favorites is now empty')}
 
 function renderMuscleMapFallback(e){
