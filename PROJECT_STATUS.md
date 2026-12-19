@@ -78,7 +78,7 @@ Recent commits associated with these changes:
 - Backup import replaces the current log rather than merging records.
 - A successful syntax check does not prove that every screen, interaction, video, or offline scenario works correctly on all phones and browsers.
 - No full visual/device QA pass is recorded for the latest changes.
-- Exercise coverage is still limited to the current 14 entries and needs further expansion and review.
+- Exercise coverage is currently limited to 14 entries. The goal of the planned expansion is a broad, organized exercise reference covering the major gym equipment types and training methods; it is not complete yet.
 - The app does not yet have account-based cloud backup or multi-device synchronization.
 
 ## 5. Still to do
@@ -92,8 +92,24 @@ Recent commits associated with these changes:
 - [ ] Check for layout overflow, unreadable text, and touch targets on small screens.
 - [ ] Review exercise instructions, muscle mappings, and video destinations for accuracy.
 
+### Comprehensive exercise library — planned future work
+The intention is to build a large, searchable exercise library covering the main equipment and exercise categories found in typical gyms, rather than stopping at the current 14 exercises.
+
+- [ ] Add a wide range of machine-based exercises, organized by muscle group (for example: chest press/pec deck, pulldown/row, shoulder machines, leg press/extensions/curls, calf machines, and arm machines).
+- [ ] Add cable and pulley exercises, including different handles, angles, and movement variations.
+- [ ] Add barbell, dumbbell, Smith machine, and plate-loaded exercises.
+- [ ] Add bodyweight, calisthenics, resistance-band, and home-training alternatives.
+- [ ] Organize exercises by primary muscle, secondary muscles, equipment, difficulty, and movement pattern.
+- [ ] For each exercise, add accurate equipment identification, setup instructions, step-by-step technique, breathing guidance, common mistakes, and suitable alternatives.
+- [ ] Add a real-person demonstration video for each exercise where a reliable suitable video is available; provide honest language labels and Arabic search alternatives when needed.
+- [ ] Add accurate target-muscle highlighting in the anatomy viewer for every exercise.
+- [ ] Add filters for muscle group, machine/equipment, and exercise type, plus search that works across all exercise metadata.
+- [ ] Keep the training log exercise choices synchronized with the growing library.
+- [ ] Review exercise selection and instructions for safe, age-appropriate technique.
+
+**Scope note:** “Comprehensive” means broad coverage of common gym machines and exercise variations, with new entries added and checked over time. No finite library can promise every variation used in every gym.
+
 ### Exercise library and learning
-- [ ] Expand the exercise library with more gym and home exercises.
 - [ ] Add a clear step-by-step technique guide to every exercise.
 - [ ] Add equipment alternatives and beginner-friendly regressions where appropriate.
 - [ ] Improve Arabic video coverage; keep language labels accurate when only an English video is available.
@@ -116,10 +132,11 @@ Recent commits associated with these changes:
 ## 6. Suggested next milestones
 
 1. **QA pass:** test the current live build on mobile and desktop, then fix any confirmed issues.
-2. **Exercise content pass:** verify all 14 existing exercises and improve missing technique/video details.
-3. **Library expansion:** add more useful gym and home exercises with consistent data and demonstrations.
-4. **Offline improvement:** identify exactly which pages, images, and media can be cached safely.
-5. **Data improvements:** consider optional merge/restore and later cloud sync with clear privacy protections.
+2. **Exercise catalog foundation:** define a consistent data structure for equipment, muscles, instructions, variations, and videos.
+3. **Comprehensive library expansion:** add and verify exercises across common machines, cables, free weights, Smith machine, bodyweight, and home equipment.
+4. **Exercise learning details:** complete technique instructions, demonstrations, and target-muscle mappings.
+5. **Offline improvement:** identify exactly which pages, images, and media can be cached safely.
+6. **Data improvements:** consider optional merge/restore and later cloud sync with clear privacy protections.
 
 ## 7. Verification record
 
