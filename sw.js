@@ -1,4 +1,4 @@
-const CACHE='gym-bro-shell-v23';
+const CACHE='gym-bro-shell-v24';
 const ANATOMY_CACHE='gym-bro-anatomy-v1';
 const ANATOMY_ASSETS=[
  'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js',
@@ -9,15 +9,7 @@ const ANATOMY_ASSETS=[
 ];
 const IMAGE_CACHE='gym-bro-images-v1';
 const VIDEO_CACHE='gym-bro-videos-v1';
-const CORE=['./','./index.html','./training.html','./exercises.js','./manifest.webmanifest','./icon.svg'];
-const EXERCISE_IMAGES=[
- 'https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=900&q=80',
- 'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',
- 'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=900&q=80',
- 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80',
- 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80',
- 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80'
-];
+const CORE=['./','./index.html','./plans.html','./plans.js','./training.html','./exercises.js','./manifest.webmanifest','./icon.svg'];
 const OFFLINE_VIDEOS=[
  'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/lat-pull-down.mp4',
  'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-press.mp4',
@@ -27,11 +19,6 @@ const OFFLINE_VIDEOS=[
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const shell=await caches.open(CACHE);
  await shell.addAll(CORE);
- const images=await caches.open(IMAGE_CACHE);
- await Promise.allSettled(EXERCISE_IMAGES.map(async url=>{
-  const response=await fetch(url,{mode:'no-cors'});
-  if(response.ok||response.type==='opaque')await images.put(url,response);
- }));
  await self.skipWaiting();
 })()));
 

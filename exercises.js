@@ -78,7 +78,7 @@ function make(o){
   muscle:smAr?pmAr+'، مع مساعدة '+smAr:pmAr,
   muscleEn:smEn?pmEn+', with '+smEn+' assisting':pmEn,
   equipment:eqAr,equipmentEn:eqEn,
-  image:IMG[o.cat]||IMG.chest,alt:o.alt||('تمرين '+o.ar),
+  image:o.img||('./exercises-img/'+o.id+'.jpg'),alt:o.alt||('تمرين '+o.ar),
   setup:o.su,move:o.mo,return:o.re,setupEn:o.suE,moveEn:o.moE,returnEn:o.reE,
   breath:o.br,breathEn:o.brE,mistakes:o.mi,mistakesEn:o.miE,
   sets:o.se,setsEn:o.seE,alt:o.al,altEn:o.alE,

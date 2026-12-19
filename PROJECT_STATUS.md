@@ -20,6 +20,7 @@ GYM BRO is a mobile-first fitness web app focused on helping users learn exercis
 - Coverage by muscle group: chest 25, back 25, shoulders 19, legs 36, arms 24, core/abs 18.
 - Coverage by equipment: gym machines 27, cable 18, barbell 22, dumbbell 28, Smith machine 6, bodyweight 3, calisthenics 18, resistance band 10, home 15 (each exercise has one main equipment type).
 - **32 exercises** have a verified demonstration video (Arabic and/or English). The other exercises show an honest "no verified video yet" note with a YouTube search link in the selected language. No video ID was invented.
+- **Every exercise now has its own local photo** in `exercises-img/<id>.jpg` (147 images, 480×300, about 3.4 MB total). Photos come from the free-exercise-db dataset (images by Everkinetic, CC BY-SA 3.0) and are credited in the app and README. The burpee photo is the nearest available movement (inchworm/plank position) and is a known weak match.
 - Search matches all exercise metadata: names, muscles, equipment, type, difficulty, steps, breathing, mistakes, alternatives, and sets.
 
 ### Filters and discovery
@@ -29,6 +30,15 @@ GYM BRO is a mobile-first fitness web app focused on helping users learn exercis
 - Result count shows the visible exercises, total, and number of active filters.
 - Reset button clears search, chips, and all dropdowns.
 - Empty states separate the favorites case from general no-result cases.
+
+### Training plans (splits)
+
+- New page `plans.html` with data in `plans.js`, linked from the home bottom bar, the home promo section, and the training page header.
+- 7 plans: Arnold Split (6 days), Push / Pull / Legs (6 days), Upper / Lower (4 days), Beginner Full Body (3 days), Classic Bro Split (5 days), PHUL Power/Hypertrophy (4 days), Glutes and Legs Focus (3 days).
+- 31 sessions and 175 exercise items, all referencing real ids in `exercises.js` (verified with a script: no unknown ids).
+- Each plan shows frequency, level, session count, and collapsible days with sets × reps for every exercise.
+- Each exercise row links to the library detail (`index.html?exercise=<id>`) and to the training log (`training.html?exercise=<id>`) with the exercise already preselected.
+- Arabic/English toggle for the whole plans page.
 
 ### Exercise detail sheet
 
@@ -61,6 +71,8 @@ GYM BRO is a mobile-first fitness web app focused on helping users learn exercis
 - Core cache now includes `exercises.js`, so the full exercise library and all instructions work offline after the first visit.
 - Exercise images (one per muscle group) are cached when available; a sixth image for core was added.
 - The library page shows an online/offline status line and explains that exercise data works offline while images and videos need internet.
+- Exercise photos are local same-origin files and are cached at runtime after they are viewed, so viewed photos work offline. The install step no longer downloads remote Unsplash exercise photos.
+- Deep links: `index.html?exercise=<id>` opens that exercise detail; `training.html?exercise=<id>` preselects that exercise in the log.
 - YouTube embeds still need internet. Only the three locally hosted videos can be saved for offline use.
 
 ## 3. Recent repository changes
@@ -71,6 +83,10 @@ GYM BRO is a mobile-first fitness web app focused on helping users learn exercis
 | `index.html` | Filters by equipment/type/level, full-metadata search, richer detail sheet, per-exercise anatomy, offline status, removed fake "coming soon" button | Implemented |
 | `training.html` | Library-driven selector (147 options), weight field, statistics strip, weight in import/export | Implemented |
 | `sw.js` | Cache `gym-bro-shell-v23`, precache `exercises.js`, added core image | Implemented |
+| `plans.html`, `plans.js` | New training plans page: 7 splits, 31 sessions, bilingual, links to detail and log | Implemented |
+| `exercises-img/` | 147 local exercise photos (free-exercise-db / Everkinetic, CC BY-SA 3.0) | Implemented |
+| `index.html`, `training.html` | Per-exercise photos, plans links, `?exercise=<id>` deep links, photo credit | Implemented |
+| `sw.js` | Cache `gym-bro-shell-v24`, adds plans files, removed install-time remote photo precache | Implemented |
 | `PROJECT_STATUS.md` | Updated status, counts, and remaining tasks | Implemented |
 
 ## 4. Known limitations
@@ -84,6 +100,8 @@ GYM BRO is a mobile-first fitness web app focused on helping users learn exercis
 - No cloud sync or account system exists.
 - A successful headless DOM test does not prove that every screen, interaction, touch target, video, or offline scenario works correctly on all phones and browsers.
 - The 3D highlight colors and shape were not visually reviewed after the data change; only the automated DOM/canvas load was checked.
+- The burpee photo shows the nearest dataset movement (inchworm/plank phase) instead of a full burpee; it should be replaced with a better photo.
+- Exercise photos are general demonstration photos. A machine photo may not match the exact machine model at the user's gym.
 - Information accuracy was written from standard technique guidance; a qualified coach should still review the full 147-entry library over time.
 
 ## 5. Still to do
@@ -99,13 +117,16 @@ GYM BRO is a mobile-first fitness web app focused on helping users learn exercis
 - [ ] Review exercise instructions, muscle mappings, and video destinations for accuracy with a qualified coach.
 
 ### Comprehensive exercise library — next phases
+- [x] Give every exercise its own photo (147 local photos from free-exercise-db / Everkinetic).
+- [ ] Replace the burpee photo with a proper burpee demonstration image.
 - [ ] Add more exercises per muscle group and more variations over time (for example more core and machine accessories, glute-focused machines, forearm work, mobility).
 - [ ] Add more verified Arabic demonstration videos; keep language labels accurate when only an English video is available.
 - [ ] Add verified videos for the remaining 115 exercises where a reliable video is available.
-- [ ] Add reliable exercise thumbnails or locally hosted media where licensing and file size permit.
+- [x] Add reliable exercise thumbnails (local photos, licensed CC BY-SA 3.0 with credit).
 - [ ] Consider separating "home" exercises into a dedicated easier-to-filter flag if the list grows further.
 
 ### Training log and data
+- [ ] Add a "log the whole plan day" shortcut from `plans.html`.
 - [ ] Add edit for saved log entries.
 - [ ] Add merge/import option with duplicate handling.
 - [ ] Show per-exercise progress history and personal bests over time.
@@ -127,7 +148,10 @@ Checks run with Bun and headless Chrome against a local HTTP server:
 - Filter test: equipment=cable returns 18, adding difficulty=beginner returns 13, search "ترايسبس" returns 2, reset returns 147.
 - Training page: selector has 147 options in 6 groups; old entry without weight renders; new entry with weight 25.5 kg saves and shows in stats (volume 918 kg).
 - `sw.js` and `manifest.webmanifest`: cache version v23, `exercises.js` in core cache.
-- Not verified: real device touch/layout, actual video playback, offline reload on a phone, and full visual review of the 3D highlight.
+- Plans page: 7 plan cards, 31 day sections, 175 exercise rows; every item id exists in the library.
+- Photos: 147 files in `exercises-img/`, every exercise points to an existing local file; 3 sample photos were viewed to confirm they are real exercise photos; detail image and credit show for `goblet-squat`.
+- Deep links: `index.html?exercise=goblet-squat` opens the detail sheet; `training.html?exercise=goblet-squat` sets the selector to "سكوات بالدمبل أمام الصدر" with 147 options.
+- Not verified: real device touch/layout, actual video playback, offline reload on a phone, and full visual review of the 3D highlight. Photo loading was not checked for all 147 images in a visual browser pass.
 
 ## 7. Working rules for future updates
 

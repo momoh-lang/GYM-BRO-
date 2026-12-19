@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101410"><meta name="description" content="GYM BRO — أنظمة التدريب الجاهزة: آرنولد سبليت، دفع/سحب/رجل، علوي/سفلي، جسم كامل، وغيرها">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>GYM BRO — أنظمة التدريب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#090d0b;--panel:#111915;--panel2:#18221b;--line:#26342a;--text:#f2f6ef;--muted:#9aa99a;--lime:#c8f36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),radial-gradient(ellipse at 0 55%,#12251d 0,transparent 30%),var(--bg);color:var(--text);font-family:Alexandria,system-ui,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1000px,100%);margin:auto;padding:22px 26px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:6px 0 18px;border-bottom:1px solid #ffffff0d;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:.4px}
+.logo{width:44px;height:44px;border-radius:15px;background:var(--lime);color:#11190d;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 0 28px #c8f36a24}
+.brand small{display:block;color:#879687;font-size:9px;letter-spacing:1.6px;font-weight:500}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a,.nav button{border:1px solid #2b392e;background:#141d17;color:#e9f1e5;border-radius:12px;padding:10px 13px;text-decoration:none;font-size:11px;font-weight:600;transition:.18s}
+.nav a:hover,.nav button:hover{border-color:#8aaa50}
+.hero{padding:30px 28px;border:1px solid #718b4b35;border-radius:26px;background:linear-gradient(125deg,#1b2a1b,#101713 72%);margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #c8f36a1f;border-radius:50%;left:-80px;bottom:-140px;box-shadow:0 0 0 26px #c8f36a08,0 0 0 54px #c8f36a05}
+.eyebrow{color:var(--lime);font-size:10px;letter-spacing:2px;font-weight:800}
+.hero h1{font-size:clamp(25px,4.5vw,38px);line-height:1.45;margin:10px 0 8px;letter-spacing:-.8px}
+.hero p{color:#b8c4b5;font-size:13px;line-height:2.1;margin:0;max-width:640px}
+.count{color:#9eab9d;font-size:10px;margin:0 2px 12px}
+.plan{background:linear-gradient(160deg,#151e18,#101713);border:1px solid #29372c;border-radius:20px;padding:20px 20px 16px;margin-bottom:16px;box-shadow:0 10px 28px #0002}
+.plan-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.plan h2{font-size:19px;margin:0 0 6px;letter-spacing:-.4px}
+.plan-desc{color:#a9b6a7;font-size:12px;line-height:2;margin:0 0 12px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:700;padding:6px 10px;border-radius:999px;background:#1b281e;border:1px solid #304233;color:#c8d5c4;white-space:nowrap}
+.chip.hot{background:var(--lime);border-color:var(--lime);color:#17210f}
+.day{border:1px solid #29382c;background:#101a14;border-radius:14px;margin-top:9px;overflow:hidden}
+.day summary{cursor:pointer;list-style:none;padding:13px 15px;font-size:13px;font-weight:700;color:#eef5e9;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.day summary::-webkit-details-marker{display:none}
+.day summary:after{content:"+";color:var(--lime);font-size:18px;font-weight:800;flex:none}
+.day[open] summary:after{content:"–"}
+.day summary:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.day-list{padding:0 12px 12px;display:grid;gap:7px}
+.ex-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:11px;background:#16221a;border:1px solid #223126}
+.ex-name{font-size:12px;color:#f0f5ec;min-width:0;flex:1 1 160px}
+.ex-name small{display:block;color:#93a191;font-size:10px;margin-top:2px}
+.ex-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sr{font-size:11px;font-weight:800;color:var(--lime);white-space:nowrap;background:#1f2e21;border:1px solid #344a36;border-radius:9px;padding:6px 9px}
+.ex-actions a{font-size:10px;font-weight:700;text-decoration:none;border-radius:9px;padding:7px 10px;border:1px solid #344536;background:#1b281e;color:#eef5e9}
+.ex-actions a.log{background:var(--lime);border-color:var(--lime);color:#17210f}
+.ex-actions a:hover{filter:brightness(1.1)}
+.notice{margin-top:18px;background:#111914;border:1px solid #27352a;border-radius:15px;padding:15px 17px;color:#9eab9d;font-size:11px;line-height:2}
+.foot{margin-top:14px;color:#7f8d7e;font-size:10px;line-height:1.9;text-align:center}
+@media(max-width:600px){.wrap{padding:14px 13px 70px}.hero{padding:22px 18px;border-radius:20px}.plan{padding:15px 13px 12px;border-radius:17px}.plan h2{font-size:16px}.brand{font-size:15px}.nav a,.nav button{font-size:10px;padding:9px 10px}.ex-name{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">G</div><div>GYM BRO<small>TRAIN SMART • STAY CONSISTENT</small></div></div>
+ <nav class="nav">
+  <a href="./index.html" data-ar="← مكتبة التمارين" data-en="← Exercise library">← مكتبة التمارين</a>
+  <a href="./training.html" data-ar="سجلي" data-en="My log">سجلي</a>
+  <button id="langBtn" type="button" aria-label="تغيير اللغة">EN</button>
+ </nav>
+</header>
+<section class="hero">
+ <div class="eyebrow" data-ar="GYM BRO / TRAINING PLANS" data-en="GYM BRO / TRAINING PLANS">GYM BRO / TRAINING PLANS</div>
+ <h1 id="pageTitle" data-ar="أنظمة تدريب جاهزة" data-en="Ready-made training splits">أنظمة تدريب جاهزة</h1>
+ <p id="pageIntro" data-ar="اختار النظام المناسب لعدد أيامك ومستواك، وافتح أي يوم لتشوف تمارينه. اضغط على التمرين للتفاصيل، أو «سجّل» لإضافته في سجل التدريب." data-en="Pick the split that fits your days and level, then open any day to see its exercises. Tap an exercise for details, or Log to add it to your workout log.">اختار النظام المناسب لعدد أيامك ومستواك، وافتح أي يوم لتشوف تمارينه. اضغط على التمرين للتفاصيل، أو «سجّل» لإضافته في سجل التدريب.</p>
+</section>
+<p class="count" id="planCount" role="status" aria-live="polite"></p>
+<main id="plans"></main>
+<p class="notice" id="plansNotice" data-ar="ملاحظة: الأنظمة والتكرارات إرشادية عامة وليست خطة طبية أو شخصية. ابدأ بأوزان مناسبة لمستواك، وخذ يوم راحة بين الجلسات، واستشر مدربًا مؤهلًا إذا كان عندك إصابة أو مرض مزمن. العدّات مثل «لكل رجل» تعني كرر العدد لكل جهة." data-en="Note: these splits and rep ranges are general guidance, not a medical or personal plan. Start with weights suitable for your level, take rest days between sessions, and consult a qualified coach if you have an injury or chronic condition. Ranges marked per leg/side mean repeat the reps on each side.">ملاحظة: الأنظمة والتكرارات إرشادية عامة وليست خطة طبية أو شخصية. ابدأ بأوزان مناسبة لمستواك، وخذ يوم راحة بين الجلسات، واستشر مدربًا مؤهلًا إذا كان عندك إصابة أو مرض مزمن.</p>
+<p class="foot">GYM BRO — <span data-ar="التطبيق يعمل بدون إنترنت بعد أول زيارة" data-en="The app works offline after the first visit">التطبيق يعمل بدون إنترنت بعد أول زيارة</span></p>
+</div>
+<script src="./exercises.js"></script>
+<script src="./plans.js"></script>
+<script>
+(function(){
+ const $=s=>document.querySelector(s);
+ const PLANS=window.GYM_BRO_PLANS||[];
+ const LIB=window.GYM_BRO_EXERCISES||[];
+ const byId={};LIB.forEach(e=>byId[e.id]=e);
+ let lang='ar';
+ function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+ function draw(){
+  $('#plans').innerHTML=PLANS.map(p=>{
+   const days=p.days.map((d,i)=>{
+    const rows=d.items.map(it=>{
+     const ex=byId[it[0]];const name=ex?(lang==='ar'?ex.ar:ex.name):it[0];
+     const eq=ex?(lang==='ar'?ex.equipment:ex.equipmentEn):'';
+     const detail='./index.html?exercise='+encodeURIComponent(it[0]);
+     const log='./training.html?exercise='+encodeURIComponent(it[0]);
+     return '<div class="ex-row"><span class="ex-name">'+esc(name)+'<small>'+esc(eq)+'</small></span><span class="ex-actions"><span class="sr">'+esc(it[1])+' × '+esc(it[2])+'</span><a href="'+detail+'" target="_blank" rel="noopener">'+(lang==='ar'?'التفاصيل ↗':'Details ↗')+'</a><a class="log" href="'+log+'">'+(lang==='ar'?'سجّل':'Log')+'</a></span></div>';
+    }).join('');
+    return '<details class="day"'+((i===0&&p.id===PLANS[0].id)?' open':'')+'><summary>'+esc(lang==='ar'?d.ar:d.en)+' <span class="chip">'+d.items.length+' '+(lang==='ar'?'تمرين':'exercises')+'</span></summary><div class="day-list">'+rows+'</div></details>';
+   }).join('');
+   return '<article class="plan" id="plan-'+esc(p.id)+'"><div class="plan-head"><div><h2>'+esc(lang==='ar'?p.ar:p.en)+'</h2></div><div class="chips"><span class="chip hot">'+esc(lang==='ar'?p.freqAr:p.freqEn)+'</span><span class="chip">'+esc(lang==='ar'?p.levelAr:p.levelEn)+'</span><span class="chip">'+p.days.length+' '+(lang==='ar'?'جلسات':'sessions')+'</span></div></div><p class="plan-desc">'+esc(lang==='ar'?p.descAr:p.descEn)+'</p>'+days+'</article>';
+  }).join('');
+  $('#planCount').textContent=lang==='ar'?('عدد الأنظمة: '+PLANS.length+' · اضغط على أي يوم لعرض التمارين'):('Plans: '+PLANS.length+' · Tap any day to show its exercises');
+ }
+ function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-ar]').forEach(el=>el.innerHTML=el.dataset[lang]);
+  $('#langBtn').textContent=lang==='ar'?'EN':'عربي';
+  const t=lang==='ar'?['أنظمة تدريب جاهزة','عدد الأنظمة: '+PLANS.length+' · اضغط على أي يوم لعرض التمارين']:['Ready-made training splits','Plans: '+PLANS.length+' · Tap any day to show its exercises'];
+  $('#pageTitle').textContent=t[0];$('#langBtn').setAttribute('aria-label',lang==='ar'?'Change language to English':'تغيير اللغة إلى العربية');
+  draw();
+ }
+ $('#langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';applyLang()});
+ applyLang();
+})();
+</script>
+</body>
+</html>

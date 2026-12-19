@@ -18,6 +18,9 @@ Open `index.html` in a browser, or serve this folder with any static web server.
 - Video files use the browser Cache API and remain on that device/browser profile. Clearing site data can remove them.
 - The video library is intentionally partial: only videos with a suitable reusable licence and a close exercise match are included. Do not assume an exercise has an offline video unless its detail page shows the save button.
 
+## Photo credits and licences
+- Exercise photos in `exercises-img/` come from the [free-exercise-db](https://github.com/yuhonas/free-exercise-db) dataset. The images are by Everkinetic and are licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). They were cropped and resized for this app.
+
 ## Video credits and licences
 - Lat Pulldown and Leg Press: Workout Free Videos project, released under CC0 1.0 Universal: https://github.com/namnq/workout-free-videos
 - Push-up: Centers for Disease Control and Prevention (CDC), U.S. federal government work, public domain. Source file: https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm
@@ -30,6 +33,8 @@ The guides are general educational information, not a substitute for in-person c
 - Shared exercise library in `exercises.js` (147 exercises across gym machines, cable, barbell, dumbbell, Smith machine, bodyweight, calisthenics, resistance bands and home workouts)
 - Full-metadata search plus filters for muscle group, equipment, exercise type and difficulty
 - Exercise detail sheets with muscles, setup, steps, breathing, common mistakes, sets/reps, alternatives, honest video language notes and 3D anatomy highlighting
+- A local photo for every exercise
+- Training plans page (`plans.html`): Arnold Split, Push/Pull/Legs, Upper/Lower, Beginner Full Body, Bro Split, PHUL, and Glutes & Legs Focus
 - Training log with weight, statistics, and backup export/import
 - Installable PWA shell and service-worker cache, including the exercise library for offline use
 - Individual offline video saving for the exercises that have licensed video files
