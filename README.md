@@ -27,9 +27,11 @@ The guides are general educational information, not a substitute for in-person c
 
 ## Current scope
 - Arabic/English interface
-- Search and muscle-group filters
-- Exercise detail sheets with setup, movement and return steps
-- Installable PWA shell and service-worker cache
+- Shared exercise library in `exercises.js` (147 exercises across gym machines, cable, barbell, dumbbell, Smith machine, bodyweight, calisthenics, resistance bands and home workouts)
+- Full-metadata search plus filters for muscle group, equipment, exercise type and difficulty
+- Exercise detail sheets with muscles, setup, steps, breathing, common mistakes, sets/reps, alternatives, honest video language notes and 3D anatomy highlighting
+- Training log with weight, statistics, and backup export/import
+- Installable PWA shell and service-worker cache, including the exercise library for offline use
 - Individual offline video saving for the exercises that have licensed video files
 
 Exercise photography is illustrative and should be checked against the exact machine model at the gym.

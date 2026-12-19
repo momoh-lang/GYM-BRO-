@@ -241,6 +241,30 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 .anatomy-natural-note{background:#1b3040;border-color:#35566c;color:#d1e5f0}
 .anatomy-natural-note span{color:#55c9ee}
 
+
+/* Comprehensive library: filters, offline note, detail info */
+.filter-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:9px;align-items:end;margin:4px 0 12px}
+.filter-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.filter-field span{font-size:10px;color:#94a392;font-weight:600}
+.filter-field select{width:100%;min-width:0;height:44px;background:#111914;border:1px solid #29372c;color:#edf3e9;border-radius:12px;padding:0 11px;font:inherit;font-size:11px;outline:none}
+.filter-field select:focus-visible{border-color:#c8f36a;box-shadow:0 0 0 3px #c8f36a15}
+.filter-reset{height:44px;border:1px solid #33432f;background:#17211a;color:#c8f36a;border-radius:12px;padding:0 14px;font:inherit;font-size:11px;font-weight:700}
+.filter-reset:hover{border-color:#c8f36a}
+.offline-note{margin:12px 2px 0;padding:10px 13px;border-radius:12px;font-size:11px;line-height:1.9;border:1px solid #2b392e;background:#111914;color:#a9b6a7}
+.offline-note.offline{border-color:#6b5a33;background:#221d11;color:#e8d39a}
+.detail-meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.detail-meta span{font-size:10px;font-weight:700;padding:6px 10px;border-radius:999px;background:#1b281e;border:1px solid #304233;color:#c8d5c4}
+.detail-meta span.hot{background:#c8f36a;border-color:#c8f36a;color:#17210f}
+.video-links{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 4px}
+.video-links .primary{margin:0;font-size:11px}
+.video-links .secondary-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;border:1px solid #344536;background:#1b281e;color:#eef5e9;text-decoration:none;font-size:11px;font-weight:700}
+.mistakes-list{margin:8px 0 4px;padding-inline-start:20px}
+.mistakes-list li{margin-bottom:4px}
+.info-strip{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.info-strip>div{padding:11px 13px;border-radius:13px;background:#19241c;border:1px solid #2b3b2e}
+.info-strip b{display:block;font-size:10px;color:#c8f36a;margin-bottom:4px}
+.info-strip span{font-size:12px;color:#dbe5d8;line-height:1.9}
+@media(max-width:760px){.filter-panel{grid-template-columns:1fr 1fr}.filter-field:first-child{grid-column:1/-1}.filter-reset{grid-column:1/-1}.filter-field select{font-size:11px}}
 </style>
 </head>
 <body>
@@ -250,43 +274,65 @@ body{background:radial-gradient(ellipse at 78% -12%,#263c25 0,transparent 35%),r
 <section class="plan-promo"><div class="plan-copy"><span class="promo-kicker" data-ar="خطوتك الجاية" data-en="YOUR NEXT STEP">خطوتك الجاية</span><h2 data-ar="خلي تمرينك له خطة." data-en="Give every workout a plan.">خلي تمرينك له خطة.</h2><p data-ar="تابع جلساتك، سجّل مجموعاتك، واستخدم مؤقت الراحة في مكان واحد." data-en="Track sessions, log your sets and use the built-in rest timer.">تابع جلساتك، سجّل مجموعاتك، واستخدم مؤقت الراحة في مكان واحد.</p><a class="promo-link" href="./training.html" data-ar="افتح خطتي وسجلي ←" data-en="Open my training log →">افتح خطتي وسجلي ←</a></div><div class="promo-mark" aria-hidden="true"><span>GB</span><i>TRAIN<br>BETTER</i></div></section>
 <div class="section-head" id="library"><div><h2 data-ar="مكتبة التمارين" data-en="Exercise library">مكتبة التمارين</h2><p data-ar="اختار التمرين واضغط عليه للتفاصيل" data-en="Tap an exercise to see its guide">اختار التمرين واضغط عليه للتفاصيل</p></div></div>
 <input class="search" id="search" placeholder="ابحث عن تمرين أو عضلة..." aria-label="بحث">
-<div class="filters" id="filters"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="chest">صدر</button><button class="chip" data-filter="back">ظهر</button><button class="chip" data-filter="legs">رجل</button><button class="chip" data-filter="shoulders">كتف</button><button class="chip" data-filter="arms">ذراع</button><button class="chip" data-filter="home">منزلي</button><button class="chip" data-filter="favorites">★ المفضلة</button></div>
+<div class="filters" id="filters" role="tablist" aria-label="مجموعة العضلات"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="chest">صدر</button><button class="chip" data-filter="back">ظهر</button><button class="chip" data-filter="legs">رجل</button><button class="chip" data-filter="shoulders">كتف</button><button class="chip" data-filter="arms">ذراع</button><button class="chip" data-filter="core">بطن وجذع</button><button class="chip" data-filter="favorites">★ المفضلة</button></div>
+<div class="filter-panel" role="group" aria-label="فلاتر التمارين">
+<label class="filter-field"><span data-ar="الأداة" data-en="Equipment">الأداة</span><select id="equipFilter"></select></label>
+<label class="filter-field"><span data-ar="نوع التمرين" data-en="Exercise type">نوع التمرين</span><select id="mechFilter"></select></label>
+<label class="filter-field"><span data-ar="مستوى الصعوبة" data-en="Difficulty">مستوى الصعوبة</span><select id="levelFilter"></select></label>
+<button type="button" class="filter-reset" id="resetFilters" data-ar="مسح الفلاتر" data-en="Reset filters">مسح الفلاتر</button>
+</div>
 <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
 <div class="grid" id="exerciseGrid"></div>
-<p class="notice">مهم: الصور التوضيحية قد تحتاج اتصالًا بالإنترنت. ابدأ بأوزان خفيفة ومريحة، واضبط الجهاز على مقاس جسمك، واطلب مساعدة مدرب عند عدم التأكد من الحركة. توقف إذا شعرت بألم.</p>
+<p class="offline-note" id="netStatus" role="status" aria-live="polite"></p>
+<p class="notice" data-ar="ملاحظة: الصور والفيديوهات تحتاج اتصالًا بالإنترنت. التمارين وبياناتها وشرحها تعمل بدون إنترنت بعد أول زيارة. ابدأ بأوزان خفيفة ومريحة، واضبط الجهاز على مقاس جسمك، واطلب مساعدة مدرب عند عدم التأكد من الحركة. توقف إذا شعرت بألم." data-en="Note: images and videos need an internet connection. Exercises, their data and instructions work offline after the first visit. Start with light, comfortable weights, set machines to your body size, and ask a coach if unsure. Stop if you feel pain.">ملاحظة: الصور والفيديوهات تحتاج اتصالًا بالإنترنت. التمارين وبياناتها وشرحها تعمل بدون إنترنت بعد أول زيارة. ابدأ بأوزان خفيفة ومريحة، واضبط الجهاز على مقاس جسمك، واطلب مساعدة مدرب عند عدم التأكد من الحركة. توقف إذا شعرت بألم.</p>
 </div>
-<nav class="bottom"><button class="active"><span>⌂</span><i data-ar="الرئيسية" data-en="Home">الرئيسية</i></button><button onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})"><span>▦</span><i data-ar="التمارين" data-en="Exercises">التمارين</i></button><button onclick="showToast(lang==='ar'?'قريبًا: خطط مناسبة للمبتدئين':'Coming soon: beginner plans')"><span>▤</span><i data-ar="خطتي" data-en="My plan">خطتي</i></button><a href="./training.html" style="color:inherit;text-decoration:none;text-align:center;font-size:10px"><span style="display:block;font-size:19px;margin-bottom:3px">▤</span>خطتي وسجلي</a></nav>
+<nav class="bottom"><button class="active"><span>⌂</span><i data-ar="الرئيسية" data-en="Home">الرئيسية</i></button><button onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})"><span>▦</span><i data-ar="التمارين" data-en="Exercises">التمارين</i></button><a href="./training.html" style="color:inherit;text-decoration:none;text-align:center;font-size:10px"><span style="display:block;font-size:19px;margin-bottom:3px">▤</span>خطتي وسجلي</a></nav>
 <div class="detail" id="detail" role="dialog" aria-modal="true"><div class="sheet"><div class="sheet-top"><span class="eyebrow">GYM BRO • EXERCISE GUIDE</span><button class="close" id="close">✕</button></div><div id="detailContent"></div></div></div><div class="toast" id="toast"></div>
+<script src="./exercises.js"></script>
 <script>
-const exercises=[
-{id:'chest-press',videoAr:'pLofEAcfsO8',videoEn:'lRo9zZ7EwpM',sourceUrl:'https://www.nasm.org/resource-center/exercise-library/chest-press-machine',cat:'chest',name:'Chest Press Machine',ar:'ضغط الصدر على الجهاز',muscle:'الصدر، والترايسبس والكتف الأمامي كمساعدة',muscleEn:'Chest, with triceps and front shoulders assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=900&q=80',alt:'معدات تمرين في صالة رياضية',equipment:'جهاز ضغط الصدر',setup:'اضبط المقعد بحيث تكون المقابض بمحاذاة منتصف الصدر تقريبًا. اسند ظهرك، وثبّت قدميك، واجعل الرسغ مستقيمًا والكوع بزاوية مريحة.',move:'ادفع المقابض للأمام بهدوء حتى تقترب الذراعان من الاستقامة دون قفل الكوع.',return:'ارجع ببطء وتحكم حتى تشعر بتمدد مريح في الصدر. لا تدع الأوزان ترتطم.',setupEn:'Adjust the seat so the handles line up around mid-chest. Support your back, plant your feet, and keep your wrists straight.',moveEn:'Press forward smoothly until your arms are almost straight. Do not lock your elbows.',returnEn:'Return slowly with control. Do not let the weight plates slam.'},
-{id:'lat-pulldown',videoArSearch:'شرح تمرين السحب الأمامي Lat Pulldown بالعربي مدرب',videoEn:'SALxEARiMkw',sourceUrl:'https://www.nasm.org/resource-center/blog/training/the-biomechanics-of-the-lat-pulldown-muscles-grip-and-form',cat:'back',name:'Lat Pulldown',ar:'سحب أمامي للظهر',muscle:'العضلات العريضة في الظهر، والبايسبس وعضلات الساعد كمساعدة',muscleEn:'Latissimus dorsi, with the biceps and forearms assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',alt:'معدات وأجهزة تدريب',equipment:'جهاز سحب علوي',setup:'اضبط وسادة الفخذ لتثبيت رجليك. ابدأ بقبضة بعرض الكتفين أو أوسع قليلًا، واجلس بجذع ثابت.',move:'اسحب البار أمام جسمك باتجاه أعلى الصدر، ووجّه الكوعين لأسفل. لا تسحب البار خلف الرقبة.',return:'ارفع البار ببطء حتى تمتد الذراعان دون رفع الكتفين بعنف. لا تسحب خلف الرقبة.',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/lat-pull-down.mp4',setupEn:'Secure your thighs under the pad. Start with a shoulder-width or slightly wider grip and keep your torso steady.',moveEn:'Pull the bar in front of you toward your upper chest, driving elbows down.',returnEn:'Let the bar rise slowly. Avoid pulling behind your neck.',videoUrl:'https://www.youtube.com/watch?v=c5LkcjEeNlo&t=265s'},
-{id:'leg-press',videoArSearch:'شرح تمرين جهاز ضغط الأرجل Leg Press بالعربي مدرب',videoEn:'cDGOn-yfKJA',sourceUrl:'https://www.nasm.org/resource-center/exercise-library/leg-press',cat:'legs',name:'Leg Press',ar:'ضغط الأرجل',muscle:'عضلات الفخذ الأمامية والأرداف والخلفية',muscleEn:'Quadriceps, glutes and hamstrings',level:'مبتدئ',image:'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=900&q=80',alt:'تمرين مقاومة في الجيم',equipment:'جهاز ضغط الأرجل',setup:'اجلس وظهرك والحوض ملاصقان للمسند، وضع القدمين بعرض الحوض تقريبًا في منتصف المنصة مع ثبات الكعبين.',move:'ادفع المنصة بقدميك مع إبقاء الركبتين في اتجاه أصابع القدم.',return:'اثنِ الركبتين ببطء إلى مدى مريح، مع بقاء الحوض وأسفل الظهر على المسند. قلّل مدى النزول إذا بدأ ظهرك أو حوضك يتحرك.',videoFile:'https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-press.mp4',setupEn:'Sit with your back and hips supported, and place your feet about hip-width apart near the middle of the platform.',moveEn:'Push through your feet, keeping knees tracking in line with toes.',returnEn:'Bend your knees slowly through a comfortable range while keeping your hips and lower back against the pad.',videoUrl:'https://www.youtube.com/watch?v=c5LkcjEeNlo&t=60s'},
-{id:'shoulder-press',videoAr:'-IUaQyL0EIQ',videoEn:'Wqq43dKW1TU',sourceUrl:'https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/shoulder-press-machine/',cat:'shoulders',name:'Shoulder Press Machine',ar:'ضغط الكتف بالجهاز',muscle:'الكتف الأمامي والجانبي والترايسبس',muscleEn:'Front and side deltoids, triceps',level:'مبتدئ',image:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80',alt:'أوزان ومعدات رياضية',equipment:'جهاز ضغط الكتف',setup:'اضبط المقعد بحيث تكون المقابض قرب مستوى الكتفين. اسند ظهرك وحافظ على القدمين ثابتتين.',move:'ادفع لأعلى بسلاسة دون تقويس أسفل الظهر.',return:'انزل ببطء حتى مستوى مريح قرب الكتفين. لا تنزل أكثر إذا سبب ذلك انزعاجًا.',setupEn:'Set handles near shoulder level. Support your back and keep feet planted.',moveEn:'Press upward smoothly without arching your lower back.',returnEn:'Lower slowly to a comfortable position near shoulder level.'},
-{id:'biceps-curl',videoAr:'xagbkiq',videoArPlatform:'dailymotion',videoEn:'in7PaeYlhrM',sourceUrl:'https://www.rpmgym.net/ar/exercises/bicep-curl',cat:'arms',name:'Dumbbell Biceps Curl',ar:'بايسبس بالدمبل',muscle:'العضلة ذات الرأسين (البايسبس)، وعضلات الساعد كمساعدة',muscleEn:'Biceps brachii, with the forearm muscles assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80',alt:'دمبل للتمرين',equipment:'زوج دمبل',setup:'قف باستقامة، وامسك دمبل خفيفًا في كل يد بجانب جسمك. حافظ على الرسغ مستقيمًا والكوع قريبًا من الجذع.',move:'اثنِ الكوع وارفع الدمبل دون تحريك الكتف أو تأرجح الجسم.',return:'انزل ببطء وتحكم حتى تقترب الذراع من الاستقامة دون قفل الكوع.',setupEn:'Stand tall with a light dumbbell in each hand. Keep wrists straight and elbows near your torso.',moveEn:'Curl by bending your elbows without swinging your body.',returnEn:'Lower slowly with control until your arm is almost straight, without locking the elbow.'},
-{id:'pushup',videoArSearch:'شرح تمرين الضغط Push Up بالعربي مدرب',videoEn:'mECzqUIDWfU',sourceUrl:'https://health.clevelandclinic.org/how-to-do-a-push-up',cat:'home',name:'Push-up',ar:'ضغط أرضي',muscle:'الصدر والكتف الأمامي والترايسبس',muscleEn:'Chest, front shoulders and triceps',level:'مبتدئ',videoFile:'https://upload.wikimedia.org/wikipedia/commons/1/18/Muscle_Strengthening_at_Home_-_Push-ups.webm',videoCredit:'CDC — public domain (U.S. federal government work)',image:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',alt:'تمارين وزن الجسم',equipment:'وزن الجسم / الأرض',setup:'ضع يديك على الأرض أوسع قليلًا من الكتفين. يمكن البدء على الركبتين أو على حائط لتسهيل الحركة.',move:'حافظ على جسمك في خط مستقيم، واثنِ الكوعين بزاوية مريحة قريبة من الجذع أثناء النزول.',return:'ادفع الأرض للعودة دون ترك أسفل الظهر يهبط.',setupEn:'Place hands slightly wider than shoulders. Start on knees or against a wall to make it easier.',moveEn:'Keep your body in a straight line and lower under control, with elbows at a comfortable angle close to your torso.',returnEn:'Push the floor away while keeping your hips aligned.'},
- {id:'seated-row',videoEn:'vwHG9Jfu4sw',videoArSearch:'شرح تمرين السحب الأرضي Seated Cable Row بالعربي',sourceUrl:'https://www.youtube.com/watch?v=vwHG9Jfu4sw',cat:'back',name:'Seated Cable Row',ar:'سحب أرضي بالكابل',muscle:'عضلات الظهر الوسطى والعريضة، مع مساعدة البايسبس',muscleEn:'Mid-back and lats, with biceps assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',alt:'تمرين سحب للظهر',equipment:'جهاز السحب الأرضي',setup:'اجلس وثبّت القدمين على المسند مع ثني بسيط للركبتين. امسك المقبض واجعل ظهرك في وضع طبيعي.',move:'اسحب المقبض باتجاه أسفل البطن مع تقريب لوحي الكتف دون رفع الكتفين.',return:'مد الذراعين ببطء وتحكم دون أن يندفع الجذع للأمام.',setupEn:'Sit with feet braced and knees softly bent. Hold the handle with a neutral spine.',moveEn:'Pull toward your lower abdomen, bringing shoulder blades together without shrugging.',returnEn:'Extend your arms slowly without letting the weight pull your torso forward.'},
- {id:'hammer-curl',videoEn:'CFBZ4jN1CMI',videoArSearch:'شرح تمرين هامر كيرل Hammer Curl بالعربي',sourceUrl:'https://www.youtube.com/watch?v=CFBZ4jN1CMI',cat:'arms',name:'Dumbbell Hammer Curl',ar:'هامر كيرل بالدمبل',muscle:'البايسبس والعضلة العضدية وعضلات الساعد',muscleEn:'Biceps, brachialis and forearms',level:'مبتدئ',image:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80',alt:'دمبل للتمرين',equipment:'زوج دمبل',setup:'قف بثبات وامسك الدمبل بجانب جسمك بحيث تكون راحة اليدين متقابلة.',move:'اثنِ الكوعين وارفع الدمبل دون تحريك الكتفين أو تأرجح الجسم.',return:'أنزل الدمبل ببطء حتى تقترب الذراعان من الاستقامة.',setupEn:'Stand steadily with dumbbells at your sides and palms facing each other.',moveEn:'Bend your elbows to curl the weights without swinging or moving your shoulders.',returnEn:'Lower slowly until your arms are almost straight.'},
- {id:'goblet-squat',videoEn:'nfX7IFK9UNI',videoArSearch:'شرح تمرين Goblet Squat سكوات بالدمبل بالعربي',sourceUrl:'https://www.youtube.com/watch?v=nfX7IFK9UNI',cat:'legs',name:'Goblet Squat',ar:'سكوات بالدمبل أمام الصدر',muscle:'الفخذ الأمامي والأرداف، مع مشاركة عضلات الجذع',muscleEn:'Quadriceps and glutes, with core muscles assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=900&q=80',alt:'تمرين للرجل في الجيم',equipment:'دمبل واحد خفيف',setup:'امسك دمبل خفيفًا أمام الصدر، واجعل القدمين بعرض مريح والظهر في وضع طبيعي.',move:'ادفع الحوض للخلف واثنِ الركبتين ضمن مدى مريح مع اتجاههما نحو أصابع القدم.',return:'ادفع الأرض بقدميك وارجع للوقوف دون قفل الركبتين بعنف.',setupEn:'Hold a light dumbbell at chest height, feet in a comfortable stance and spine neutral.',moveEn:'Sit the hips down and back, bending knees comfortably in line with your toes.',returnEn:'Press through your feet to stand smoothly.'},
- {id:'romanian-deadlift',videoEn:'3VXmecChYYM',videoArSearch:'شرح تمرين Romanian Deadlift RDL بالعربي',sourceUrl:'https://www.youtube.com/watch?v=3VXmecChYYM',cat:'legs',name:'Romanian Deadlift',ar:'ديدليفت روماني',muscle:'عضلات الفخذ الخلفية والأرداف',muscleEn:'Hamstrings and glutes',level:'مبتدئ',image:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80',alt:'تدريب مقاومة في الجيم',equipment:'دمبلان خفيفان أو بار بإشراف مدرب',setup:'ابدأ بوزن خفيف جدًا وتعلّم حركة مفصل الحوض مع مدرب. حافظ على الركبتين مثنيتين قليلًا والظهر طبيعيًا.',move:'حرّك الحوض للخلف مع إبقاء الوزن قريبًا من الساقين، وانزل فقط للمدى الذي تحافظ فيه على وضع الظهر.',return:'ادفع الحوض للأمام للوقوف، دون المبالغة في تقويس الظهر.',setupEn:'Start very light and learn the hip hinge with a coach. Keep knees softly bent and spine neutral.',moveEn:'Move hips back while keeping the weight close to your legs; lower only as far as you can maintain a neutral back.',returnEn:'Bring hips forward to stand without over-arching your back.'},
- {id:'lateral-raise',videoEn:'PzsMitRdI_8',videoArSearch:'شرح تمرين رفرفة جانبي Lateral Raise بالدمبل بالعربي',sourceUrl:'https://www.youtube.com/watch?v=PzsMitRdI_8',cat:'shoulders',name:'Dumbbell Lateral Raise',ar:'رفرفة جانبي بالدمبل',muscle:'الكتف الجانبي، مع مشاركة بسيطة لعضلات أعلى الظهر',muscleEn:'Lateral deltoids, with upper-back muscles assisting',level:'مبتدئ',image:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80',alt:'تمرين كتف بالدمبل',equipment:'زوج دمبل خفيف',setup:'قف بثبات وامسك دمبلين خفيفين بجانب الجسم مع ثني بسيط للكوع.',move:'ارفع الذراعين للجانبين حتى مستوى مريح لا يتجاوز الكتفين، دون هز الجسم.',return:'أنزل الدمبلين ببطء وتحكم.',setupEn:'Stand steadily with light dumbbells at your sides and elbows softly bent.',moveEn:'Raise arms out to the sides to a comfortable height no higher than shoulder level, without swinging.',returnEn:'Lower the dumbbells slowly with control.'},
- {id:'triceps-pushdown',videoEn:'-zLyUAo1gMw',videoArSearch:'شرح تمرين Triceps Pushdown ضغط ترايسبس بالكابل بالعربي',sourceUrl:'https://www.youtube.com/watch?v=-zLyUAo1gMw',cat:'arms',name:'Cable Triceps Pushdown',ar:'ضغط الترايسبس بالكابل',muscle:'عضلة الترايسبس خلف الذراع',muscleEn:'Triceps at the back of the upper arm',level:'مبتدئ',image:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80',alt:'تمرين كابل للذراع',equipment:'جهاز كابل وحبل أو مقبض مستقيم',setup:'قف أمام الكابل وامسك المقبض مع إبقاء الكوعين قريبين من جانبي الجسم.',move:'ادفع المقبض لأسفل بمد الكوعين مع ثبات أعلى الذراع.',return:'ارجع ببطء حتى ينثني الكوعان بمدى مريح دون تحريك الكتفين.',setupEn:'Stand at the cable and hold the attachment with elbows close to your sides.',moveEn:'Straighten your elbows to press down while keeping upper arms still.',returnEn:'Allow the elbows to bend slowly through a comfortable range.'},
- {id:'incline-pushup',videoEn:'Gvm5Q29UHbk',videoArSearch:'شرح تمرين الضغط المائل Incline Push Up بالعربي',sourceUrl:'https://www.youtube.com/watch?v=Gvm5Q29UHbk',cat:'home',name:'Incline Push-up',ar:'ضغط مائل على سطح مرتفع',muscle:'الصدر والترايسبس والكتف الأمامي',muscleEn:'Chest, triceps and front deltoids',level:'مبتدئ',image:'https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=900&q=80',alt:'تمرين ضغط بوزن الجسم',equipment:'حائط أو سطح ثابت مرتفع',setup:'ضع يديك على سطح ثابت لا يتحرك، أوسع قليلًا من الكتفين، واجعل جسمك مستقيمًا.',move:'اثنِ الكوعين وانزل صدرك باتجاه السطح بتحكم.',return:'ادفع السطح للعودة مع الحفاظ على استقامة الجسم.',setupEn:'Place hands on a stable raised surface slightly wider than shoulders and keep your body aligned.',moveEn:'Bend elbows and lower your chest toward the surface under control.',returnEn:'Push the surface away while keeping your body in a straight line.'},
- {id:'incline-db-press',videoEn:'IP4oeKh1Sd4',videoArSearch:'شرح تمرين Incline Dumbbell Press ضغط صدر مائل بالدمبل بالعربي',sourceUrl:'https://www.youtube.com/watch?v=IP4oeKh1Sd4',cat:'chest',name:'Incline Dumbbell Press',ar:'ضغط صدر مائل بالدمبل',muscle:'الجزء العلوي من الصدر والكتف الأمامي والترايسبس',muscleEn:'Upper chest, front deltoids and triceps',level:'مبتدئ',image:'https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&fit=crop&w=900&q=80',alt:'تمرين صدر بالدمبل',equipment:'مقعد مائل وزوج دمبل خفيف',setup:'اضبط المقعد على ميل بسيط وابدأ بدمبلين خفيفين. اسند الرأس والظهر والقدمين.',move:'ادفع الدمبلين لأعلى فوق الصدر مع بقاء الرسغين مستقيمين والكوعين بزاوية مريحة.',return:'انزل ببطء حتى مستوى مريح دون إجبار الكتف على مدى زائد.',setupEn:'Set a modest bench incline and start with light dumbbells. Support your head, back and feet.',moveEn:'Press dumbbells upward over your chest with straight wrists and comfortable elbow angles.',returnEn:'Lower slowly to a comfortable depth without forcing the shoulders.'}
+const exercises=window.GYM_BRO_EXERCISES||[];
+const META=window.GYM_BRO_META||{LV:{},EQ:{},ME:{},CATS:{}};
 
-];
-let lang='ar',filter='all';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('gym-bro-favorites')||'[]'))}catch{}
+let lang='ar',filter='all',equipFilter='all',mechFilter='all',levelFilter='all';
+let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('gym-bro-favorites')||'[]'))}catch{}
 const $=s=>document.querySelector(s);
+const T=(ar,en)=>lang==='ar'?ar:en;
+function option(label,value){const o=document.createElement('option');o.value=value;o.textContent=label;return o}
+function fillSelect(sel,map,allAr,allEn){
+ const el=$(sel);if(!el)return;el.innerHTML='';
+ el.appendChild(option(T(allAr,allEn),'all'));
+ Object.keys(map||{}).forEach(k=>el.appendChild(option(map[k][lang]||k,k)));
+ el.value=el.id==='equipFilter'?equipFilter:el.id==='mechFilter'?mechFilter:levelFilter;
+}
+function fillFilters(){
+ fillSelect('#equipFilter',META.EQ,'كل الأدوات','All equipment');
+ fillSelect('#mechFilter',META.ME,'كل الأنواع','All types');
+ fillSelect('#levelFilter',META.LV,'كل المستويات','All levels');
+}
+function searchable(e){
+ return [e.name,e.ar,e.catAr,e.catEn,e.equipment,e.equipmentEn,e.mechAr,e.mechEn,e.levelAr,e.levelEn,
+  e.pmAr,e.pmEn,e.smAr,e.smEn,e.setup,e.move,e.return,e.setupEn,e.moveEn,e.returnEn,e.breath,e.breathEn,
+  e.mistakes,e.mistakesEn,e.alt,e.altEn,e.sets,e.setsEn,e.id,e.videoArSearch].filter(Boolean).join(' ').toLocaleLowerCase();
+}
+function activeFilterCount(){return [equipFilter!=='all',mechFilter!=='all',levelFilter!=='all'].filter(Boolean).length}
 function render(){
  const q=$('#search').value.trim().toLocaleLowerCase();
  const items=exercises.filter(e=>{
   const categoryMatch=filter==='all'||(filter==='favorites'?favorites.has(e.id):e.cat===filter);
-  const searchable=[e.name,e.ar,e.muscle,e.muscleEn,e.equipment,e.alt,e.cat].filter(Boolean).join(' ').toLocaleLowerCase();
-  return categoryMatch&&(!q||searchable.includes(q));
+  const eqMatch=equipFilter==='all'||e.equip===equipFilter;
+  const mechMatch=mechFilter==='all'||e.mech===mechFilter;
+  const lvMatch=levelFilter==='all'||e.level===levelFilter;
+  return categoryMatch&&eqMatch&&mechMatch&&lvMatch&&(!q||searchable(e).includes(q));
  });
  const count=$('#resultCount');
- if(count)count.textContent=lang==='ar'?('عرض '+items.length+' من '+exercises.length+' تمرين'):(`Showing ${items.length} of ${exercises.length} exercises`);
- $('#exerciseGrid').innerHTML=items.length?items.map(e=>`<article class="card" tabindex="0" role="button" aria-label="${lang==='ar'?e.ar:e.name}" onclick="openExercise('${e.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openExercise('${e.id}')}"><div class="thumb"><img loading="lazy" src="${e.image}" alt="${e.alt}" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#34402c,#151a16)';"><button class="fav ${favorites.has(e.id)?'active':''}" type="button" aria-label="${lang==='ar'?'إضافة إلى المفضلة':'Add to favorites'}" aria-pressed="${favorites.has(e.id)}" onclick="toggleFavorite(event,'${e.id}')">${favorites.has(e.id)?'★':'☆'}</button><span class="tag">${lang==='ar'?'مبتدئ':'Beginner'}</span></div><div class="card-body"><h3>${lang==='ar'?e.ar:e.name}</h3><p>${lang==='ar'?e.muscle:e.muscleEn}</p><div class="card-foot"><span>${lang==='ar'?'عرض الشرح':'View guide'}</span><span>↗</span></div></div></article>`).join(''):`<div class="empty">${lang==='ar'?(filter==='favorites'?'لسه مفيش تمارين في المفضلة. اضغط ☆ على أي تمرين لإضافته.':'مفيش نتائج. جرّب اسم التمرين أو الجهاز أو العضلة.'):(filter==='favorites'?'No favorites yet. Tap ☆ on an exercise to save it.':'No results. Try an exercise, machine or muscle name.')}</div>`;
+ if(count){
+  const extra=activeFilterCount()?T(' • فلاتر مفعّلة: '+activeFilterCount(),' • active filters: '+activeFilterCount()):'';
+  count.textContent=(lang==='ar'?('عرض '+items.length+' من '+exercises.length+' تمرين'):('Showing '+items.length+' of '+exercises.length+' exercises'))+extra;
+ }
+ $('#exerciseGrid').innerHTML=items.length?items.map(e=>{
+  const name=lang==='ar'?e.ar:e.name, muscleText=lang==='ar'?e.muscle:e.muscleEn;
+  return '<article class="card" tabindex="0" role="button" aria-label="'+name+'" onclick="openExercise(\''+e.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openExercise(\''+e.id+'\')}"><div class="thumb"><img loading="lazy" src="'+e.image+'" alt="'+name+'" onerror="this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(135deg,#34402c,#151a16)\';"><button class="fav '+(favorites.has(e.id)?'active':'')+'" type="button" aria-label="'+(lang==='ar'?'إضافة إلى المفضلة':'Add to favorites')+'" aria-pressed="'+favorites.has(e.id)+'" onclick="toggleFavorite(event,\''+e.id+'\')">'+(favorites.has(e.id)?'★':'☆')+'</button><span class="tag">'+(lang==='ar'?e.levelAr:e.levelEn)+'</span></div><div class="card-body"><h3>'+name+'</h3><p>'+muscleText+'</p><div class="card-foot"><span>'+(lang==='ar'?e.equipment:e.equipmentEn)+'</span><span>↗</span></div></div></article>';
+ }).join(''):'<div class="empty">'+(lang==='ar'?(filter==='favorites'&&!favorites.size&&!q?'لسه مفيش تمارين في المفضلة. اضغط ☆ على أي تمرين لإضافته.':'مفيش نتائج مطابقة. جرّب كلمة مختلفة أو امسح الفلاتر.'):(filter==='favorites'&&!favorites.size&&!q?'No favorites yet. Tap ☆ on an exercise to save it.':'No matching results. Try another word or clear the filters.'))+'</div>';
 }
 function toggleFavorite(event,id){event.stopPropagation();if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('gym-bro-favorites',JSON.stringify([...favorites]))}catch{}render();if(filter==='favorites'&&!favorites.size)showToast(lang==='ar'?'تم حذف آخر تمرين من المفضلة':'Favorites is now empty')}
 
@@ -318,29 +364,62 @@ function renderMuscleMap(e){
 }
 
 let activeExerciseId=null;
+function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function ytEmbed(id){return '<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0" title="Exercise tutorial" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'}
+function videoBlock(e,ar){
+ const ytSearch=(q,label)=>'<a class="'+(label.primary?'primary ':'')+'video-link" href="https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'" target="_blank" rel="noopener noreferrer">'+label.text+'</a>';
+ const arQuery=e.videoArSearch||('شرح تمرين '+e.ar+' بالعربي');
+ const enQuery=e.videoEnSearch||(e.name+' exercise tutorial');
+ const arSearch=ytSearch(arQuery,{text:'▶ ابحث عن شرح عربي',primary:true});
+ const enSearch=ytSearch(enQuery,{text:'▶ Find an English demonstration',primary:true});
+ let html='<h3>'+(ar?'شرح بالفيديو':'Video tutorial')+'</h3>';
+ if(ar){
+  if(e.videoAr){
+   const src=e.videoArPlatform==='dailymotion'?'https://www.dailymotion.com/embed/video/'+e.videoAr:'https://www.youtube-nocookie.com/embed/'+e.videoAr+'?rel=0';
+   html+=(e.videoArPlatform==='dailymotion'?'<div class="video-frame"><iframe src="'+src+'" title="شرح التمرين" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>':'<div class="video-frame"><iframe src="'+src+'" title="شرح التمرين" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>')+'<p class="video-note">فيديو شرح بالعربية. التشغيل يحتاج اتصالًا بالإنترنت.</p>';
+  }else if(e.videoEn){
+   html+=ytEmbed(e.videoEn)+'<p class="video-note">لا يوجد فيديو عربي تم التحقق منه لهذا التمرين. الفيديو المعروض بالإنجليزية. التشغيل يحتاج اتصالًا بالإنترنت.</p><div class="video-links">'+arSearch+'</div>';
+  }else{
+   html+='<p class="video-note">لا يوجد فيديو محدد تم التحقق منه لهذا التمرين بعد. استخدم روابط البحث التالية على يوتيوب (تحتاج إنترنت).</p><div class="video-links">'+arSearch+ytSearch(enQuery,{text:'English search',primary:false})+'</div>';
+  }
+  if(e.videoAr&&arQuery)html+='<div class="video-links"><a class="secondary-link" href="https://www.youtube.com/results?search_query='+encodeURIComponent(arQuery)+'" target="_blank" rel="noopener noreferrer">▶ المزيد من الشروحات العربية</a></div>';
+ }else{
+  if(e.videoEn){
+   html+=ytEmbed(e.videoEn)+'<p class="video-note">Demonstration video in English. Playback needs an internet connection.</p>';
+  }else if(e.videoAr){
+   const src=e.videoArPlatform==='dailymotion'?'https://www.dailymotion.com/embed/video/'+e.videoAr:'https://www.youtube-nocookie.com/embed/'+e.videoAr+'?rel=0';
+   html+='<div class="video-frame"><iframe src="'+src+'" title="Exercise tutorial" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="video-note">No verified English video yet. The video shown is an Arabic demonstration. Playback needs an internet connection.</p><div class="video-links">'+enSearch+'</div>';
+  }else{
+   html+='<p class="video-note">No individual video has been verified for this exercise yet. Use the YouTube search links below (they need internet).</p><div class="video-links">'+enSearch+'</div>';
+  }
+ }
+ return html;
+}
 function openExercise(id){
- activeExerciseId=id;const e=exercises.find(x=>x.id===id);const ar=lang==='ar';const previousVideo=$('#detailContent video');if(previousVideo){previousVideo.pause();previousVideo.removeAttribute('src');previousVideo.load();}const previousFrame=$('#detailContent iframe');if(previousFrame)previousFrame.src='about:blank';
- const videoId=ar?(e.videoAr||e.videoEn):e.videoEn;
- const videoIsEnglish=ar&&!e.videoAr&&!!e.videoEn;
- const searchQuery=ar?e.videoArSearch:e.videoEnSearch;
- const videoSource=videoId?(ar&&e.videoArPlatform==='dailymotion'?'https://www.dailymotion.com/embed/video/'+videoId:'https://www.youtube-nocookie.com/embed/'+videoId+'?rel=0'):'';
- const sourceMarkup='<p class="source-ref"><a href="'+e.sourceUrl+'" target="_blank" rel="noopener noreferrer">'+(ar?'مرجع إضافي للتكنيك والعضلات':'Additional technique and muscle reference')+' ↗</a></p>';
- const videoMarkup=videoId
- ? '<h3>'+(ar?'شرح بالفيديو':'Video tutorial')+'</h3><div class="video-frame"><iframe src="'+videoSource+'" title="'+(ar?'شرح التمرين':'Exercise tutorial')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="video-note">'+(videoIsEnglish?'الفيديو المتاح لهذا التمرين باللغة الإنجليزية.':'Demonstration video in English.')+'</p>'
- : searchQuery
- ? '<h3>'+(ar?'شرح عربي بالفيديو':'English video tutorial')+'</h3><a class="primary video-link" href="https://www.youtube.com/results?search_query='+encodeURIComponent(searchQuery)+'" target="_blank" rel="noopener noreferrer">'+(ar?'▶ ابحث عن شرح عربي':'▶ Find an English demonstration')+'</a><p class="video-note">'+(ar?'لا يوجد فيديو محدد تم التحقق منه لهذا التمرين بعد؛ يفتح لك نتائج بحث عربية.':'No individual video has been verified for this exercise yet; this opens English search results.')+'</p>'
- : '<h3>'+(ar?'الفيديو غير متاح حاليًا':'Video coming soon')+'</h3>';
- const arabicSearchMarkup=ar&&e.videoArSearch
-  ? '<a class="primary video-link" href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.videoArSearch)+'" target="_blank" rel="noopener noreferrer">'+ '▶ ابحث عن شرح عربي للتمرين' +'</a>'
-  : '';
+ activeExerciseId=id;const e=exercises.find(x=>x.id===id);if(!e)return;const ar=lang==='ar';
+ const previousVideo=$('#detailContent video');if(previousVideo){previousVideo.pause();previousVideo.removeAttribute('src');previousVideo.load();}
+ const previousFrame=$('#detailContent iframe');if(previousFrame)previousFrame.src='about:blank';
  const offlineVideoMarkup=e.videoFile
-  ? '<h3>'+(ar?'فيديو يمكن حفظه للأوفلاين':'Video available for offline saving')+'</h3><video class="exercise-video" controls playsinline preload="metadata" src="'+e.videoFile+'"></video><div class="offline-video-actions"><button class="primary" type="button" onclick="saveVideoOffline(\''+e.id+'\')">'+(ar?'↓ احفظ الفيديو على الجهاز':'↓ Save video on this device')+'</button><p class="video-status" id="videoStatus" aria-live="polite">'+(ar?'يمكنك حفظ هذا الفيديو وتشغيله لاحقًا بدون إنترنت.':'Save this video to watch it later without internet.')+'</p></div>'
+  ? '<h3>'+(ar?'فيديو يمكن حفظه للأوفلاين':'Video available for offline saving')+'</h3><video class="exercise-video" controls playsinline preload="metadata" src="'+e.videoFile+'"></video><div class="offline-video-actions"><button class="primary" type="button" onclick="saveVideoOffline(\''+e.id+'\')">'+(ar?'↓ احفظ الفيديو على الجهاز':'↓ Save video on this device')+'</button><p class="video-status" id="videoStatus" aria-live="polite">'+(ar?'يمكنك حفظ هذا الفيديو وتشغيله لاحقًا بدون إنترنت.':'Save this video to watch it later without internet.')+'</p></div>'+(e.videoCredit?'<p class="video-note">'+esc(e.videoCredit)+'</p>':'')
   : '';
- $('#detailContent').innerHTML='<h2>'+(ar?e.ar:e.name)+'</h2><img class="detail-img" src="'+e.image+'" alt="'+e.alt+'"><div class="equipment-line"><b>'+(ar?'الأداة:':'Equipment:')+'</b><span>'+(e.equipment||'—')+'</span></div><p><b>'+(ar?'العضلات المستهدفة':'Target muscles')+':</b> '+(ar?e.muscle:e.muscleEn)+'</p>'+renderMuscleMap(e)+'<h3>'+(ar?'طريقة الأداء خطوة بخطوة':'Step-by-step technique')+'</h3><div class="steps"><div class="step"><b>01 · '+(ar?'اضبط وضعك':'SET UP')+'</b><p>'+(ar?e.setup:e.setupEn)+'</p></div><div class="step"><b>02 · '+(ar?'نفّذ الحركة':'MOVE')+'</b><p>'+(ar?e.move:e.moveEn)+'</p></div><div class="step"><b>03 · '+(ar?'ارجع بتحكم':'RETURN')+'</b><p>'+(ar?e.return:e.returnEn)+'</p></div></div>'+videoMarkup+arabicSearchMarkup+offlineVideoMarkup+sourceMarkup+'<p>'+(ar?'ابدأ بمقاومة خفيفة ومريحة، واطلب من مدرب الجيم التأكد من ضبط الجهاز والتكنيك أول مرة.':'Start with light, comfortable resistance. Ask a gym coach to check the setup and technique the first time.')+'</p>';
+ const sourceMarkup=e.sourceUrl?'<p class="source-ref"><a href="'+e.sourceUrl+'" target="_blank" rel="noopener noreferrer">'+(ar?'مرجع إضافي للتكنيك والعضلات':'Additional technique and muscle reference')+' ↗</a></p>':'';
+ const mistakes=(ar?e.mistakes:e.mistakesEn).split('،').map(x=>x.trim()).filter(Boolean);
+ const mistakesHtml=mistakes.length>1?'<ul class="mistakes-list">'+mistakes.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>':'<p>'+esc(ar?e.mistakes:e.mistakesEn)+'</p>';
+ $('#detailContent').innerHTML='<h2>'+(ar?e.ar:e.name)+'</h2>'+
+  '<div class="detail-meta"><span>'+esc(ar?e.catAr:e.catEn)+'</span><span>'+esc(ar?e.levelAr:e.levelEn)+'</span><span>'+esc(ar?e.equipment:e.equipmentEn)+'</span><span>'+esc(ar?e.mechAr:e.mechEn)+'</span></div>'+
+  '<img class="detail-img" src="'+e.image+'" alt="'+esc(ar?e.ar:e.name)+'" onerror="this.style.display=\'none\'">'+
+  '<div class="equipment-line"><b>'+(ar?'الأداة:':'Equipment:')+'</b><span>'+esc(ar?e.equipment:e.equipmentEn)+'</span></div>'+
+  '<div class="info-strip"><div><b>'+(ar?'العضلات المستهدفة (أساسية)':'Primary target muscles')+'</b><span>'+esc(ar?e.pmAr:e.pmEn)+'</span></div><div><b>'+(ar?'العضلات الثانوية (مساعدة)':'Secondary muscles')+'</b><span>'+esc((ar?e.smAr:e.smEn)||(ar?'لا يوجد':'None'))+'</span></div><div><b>'+(ar?'المستوى':'Difficulty')+'</b><span>'+esc(ar?e.levelAr:e.levelEn)+' — '+esc(ar?e.mechAr:e.mechEn)+'</span></div><div><b>'+(ar?'المجموعات والتكرارات المقترحة':'Suggested sets and reps')+'</b><span>'+esc(ar?e.sets:e.setsEn)+'</span></div></div>'+
+  renderMuscleMap(e)+
+  '<h3>'+(ar?'طريقة الأداء خطوة بخطوة':'Step-by-step technique')+'</h3><div class="steps"><div class="step"><b>01 · '+(ar?'وضعية البداية':'SET UP')+'</b><p>'+esc(ar?e.setup:e.setupEn)+'</p></div><div class="step"><b>02 · '+(ar?'نفّذ الحركة':'MOVE')+'</b><p>'+esc(ar?e.move:e.moveEn)+'</p></div><div class="step"><b>03 · '+(ar?'ارجع بتحكم':'RETURN')+'</b><p>'+esc(ar?e.return:e.returnEn)+'</p></div></div>'+
+  '<h3>'+(ar?'التنفس':'Breathing')+'</h3><p>'+esc(ar?e.breath:e.breathEn)+'</p>'+
+  '<h3>'+(ar?'الأخطاء الشائعة':'Common mistakes')+'</h3>'+mistakesHtml+
+  '<h3>'+(ar?'البدائل لو الجهاز غير متاح':'Alternatives if equipment is unavailable')+'</h3><p>'+esc(ar?e.alt:e.altEn)+'</p>'+
+  videoBlock(e,ar)+offlineVideoMarkup+sourceMarkup+
+  '<p>'+(ar?'ابدأ بمقاومة خفيفة ومريحة، واطلب من مدرب الجيم التأكد من ضبط الجهاز والتكنيك أول مرة.':'Start with light, comfortable resistance. Ask a gym coach to check the setup and technique the first time.')+'</p>';
  $('#detail').classList.add('open');
  if(e.videoFile)updateVideoStatus(e.videoFile);
  window.dispatchEvent(new CustomEvent('gymbro:anatomy',{detail:{exercise:e}}));
- 
 }
 async function updateVideoStatus(url){
  const status=document.getElementById('videoStatus');if(!status||!('caches'in window))return;
@@ -360,11 +439,30 @@ async function saveVideoOffline(id){
 }
 function stopExerciseVideo(){window.dispatchEvent(new Event('gymbro:anatomy-close'));const video=$('#detailContent video');if(video){video.pause();video.removeAttribute('src');video.load();}const frame=$('#detailContent iframe');if(frame)frame.src='about:blank';$('#detailContent').innerHTML='';activeExerciseId=null;$('#detail').classList.remove('open')}
 $('#close').onclick=stopExerciseVideo;$('#detail').onclick=e=>{if(e.target.id==='detail')stopExerciseVideo()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#detail').classList.contains('open'))stopExerciseVideo()});$('#search').addEventListener('input',render);
+window.addEventListener('online',updateNetStatus);window.addEventListener('offline',updateNetStatus);
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
-function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(el=>el.innerHTML=el.dataset[lang]);$('#langBtn').textContent=lang==='ar'?'EN':'عربي';if(activeExerciseId)openExercise(activeExerciseId);$('#search').placeholder=lang==='ar'?'ابحث عن تمرين أو عضلة...':'Search exercise or muscle...';const labels={all:['الكل','All'],chest:['صدر','Chest'],back:['ظهر','Back'],legs:['رجل','Legs'],shoulders:['كتف','Shoulders'],arms:['ذراع','Arms'],home:['منزلي','Home'],favorites:['★ المفضلة','★ Favorites']};document.querySelectorAll('.chip').forEach(b=>b.textContent=labels[b.dataset.filter][lang==='ar'?0:1]);render()}
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-ar]').forEach(el=>el.innerHTML=el.dataset[lang]);
+ document.querySelector('#langBtn').textContent=lang==='ar'?'EN':'عربي';
+ if(activeExerciseId)openExercise(activeExerciseId);
+ const searchEl=$('#search');if(searchEl)searchEl.placeholder=lang==='ar'?'ابحث عن تمرين أو عضلة أو جهاز أو أداة...':'Search exercise, muscle, machine or equipment...';
+ const labels={all:['الكل','All'],chest:['صدر','Chest'],back:['ظهر','Back'],legs:['رجل','Legs'],shoulders:['كتف','Shoulders'],arms:['ذراع','Arms'],core:['بطن وجذع','Core'],favorites:['★ المفضلة','★ Favorites']};
+ document.querySelectorAll('.chip').forEach(b=>b.textContent=labels[b.dataset.filter][lang==='ar'?0:1]);
+ fillFilters();updateNetStatus();render();
+}
+function updateNetStatus(){
+ const el=$('#netStatus');if(!el)return;
+ const offline=!navigator.onLine;el.classList.toggle('offline',offline);
+ el.textContent=offline?(lang==='ar'?'أنت غير متصل بالإنترنت الآن. مكتبة التمارين وشرحها متاحة من الذاكرة. الصور والفيديوهات غير المحفوظة تحتاج إنترنت.':'You are offline. The exercise library and guides are available from cache. Images and videos not saved need internet.'):(lang==='ar'?'أنت متصل بالإنترنت. الصور والفيديوهات متاحة. محتوى الأوفلاين محفوظ على الجهاز.':'You are online. Images and videos are available. Offline content is stored on this device.');
+}
 $('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang()};let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});$('#installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else showToast(lang==='ar'?'من قائمة المتصفح اختار إضافة إلى الشاشة الرئيسية':'Use your browser menu to Add to Home screen')};
 function showToast(msg){$('#toast').textContent=msg;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2300)}
-render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+$('#equipFilter').addEventListener('change',e=>{equipFilter=e.target.value;render()});
+$('#mechFilter').addEventListener('change',e=>{mechFilter=e.target.value;render()});
+$('#levelFilter').addEventListener('change',e=>{levelFilter=e.target.value;render()});
+$('#resetFilters').addEventListener('click',()=>{filter='all';equipFilter='all';mechFilter='all';levelFilter='all';$('#search').value='';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));fillFilters();render()});
+fillFilters();applyLang();updateNetStatus();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 
 <script type="importmap">
@@ -453,7 +551,7 @@ function applyMuscleHighlight(root,exercise){
  });
  muscleGroup.visible=true;
  muscleGroup.traverse(node=>{if(node.isMesh)materialFor(node,false)});
- const targets=EXERCISE_MUSCLES[exercise.id]||{primary:[],secondary:[]};
+ const targets=(exercise.anatomy&&exercise.anatomy.primary&&exercise.anatomy.primary.length)?exercise.anatomy:(EXERCISE_MUSCLES[exercise.id]||{primary:[],secondary:[]});
  [...targets.primary,...targets.secondary].forEach(key=>{
   const part=root.getObjectByName(key);
   if(part)part.traverse(node=>{if(node.isMesh)materialFor(node,true)});

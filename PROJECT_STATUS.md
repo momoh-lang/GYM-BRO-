@@ -1,164 +1,141 @@
 # GYM BRO — Project Status Report
 
-**Last updated:** 19 December 2026  
-**Repository:** [momoh-lang/GYM-BRO-](https://github.com/momoh-lang/GYM-BRO-)  
-**Live app:** https://momoh-lang.github.io/GYM-BRO-/  
+**Last updated:** 19 December 2026
+**Repository:** [momoh-lang/GYM-BRO-](https://github.com/momoh-lang/GYM-BRO-)
+**Live app:** https://momoh-lang.github.io/GYM-BRO-/
 **Training log:** https://momoh-lang.github.io/GYM-BRO-/training.html
 
 This document tracks implemented work, known limitations, and the remaining roadmap. It is a practical status report, not a claim that every feature has been fully tested on every device.
 
 ## 1. Project overview
 
-GYM BRO is a mobile-first fitness web app focused on helping users learn exercises, understand the muscles involved, follow training guidance, and record workouts. The project aims to support Arabic and English, with offline-friendly core functionality.
+GYM BRO is a mobile-first fitness web app focused on helping users learn exercises, understand the muscles involved, follow training guidance, and record workouts. The project supports Arabic and English, with offline-friendly core functionality.
 
 ## 2. Implemented
 
-### Exercise library
-- A library of 14 exercises is currently represented in the app.
-- Exercise search matches exercise names in Arabic and English, muscle names, equipment, alternate text, and category.
-- A live result count is displayed while searching.
-- Improved empty states distinguish between no matching search results and an empty favorites view.
-- Exercise cards support keyboard activation with Enter/Space and visible focus styling.
-- Favorite controls expose accessible labels and pressed state.
-- Exercise entries include muscle/equipment information and video demonstration references where configured.
+### Exercise library (phase 1 of the comprehensive library)
 
-### Exercise demonstrations and language handling
-- Human demonstration videos have been added for a number of exercises.
-- Where an Arabic demonstration is not available, the app should identify the available English video honestly and can provide a separate Arabic YouTube search option where configured.
-- The embedded YouTube demonstrations require an internet connection; they are not automatically available offline.
+- **147 exercises** are now in a shared data file, `exercises.js`, loaded by both pages.
+- Every exercise has bilingual data: Arabic and English name, primary and secondary muscles, equipment, movement type (compound/isolation), difficulty, starting setup, steps, return, breathing, common mistakes, suggested sets and reps, and equipment alternatives.
+- Coverage by muscle group: chest 25, back 25, shoulders 19, legs 36, arms 24, core/abs 18.
+- Coverage by equipment: gym machines 27, cable 18, barbell 22, dumbbell 28, Smith machine 6, bodyweight 3, calisthenics 18, resistance band 10, home 15 (each exercise has one main equipment type).
+- **32 exercises** have a verified demonstration video (Arabic and/or English). The other exercises show an honest "no verified video yet" note with a YouTube search link in the selected language. No video ID was invented.
+- Search matches all exercise metadata: names, muscles, equipment, type, difficulty, steps, breathing, mistakes, alternatives, and sets.
+
+### Filters and discovery
+
+- Muscle-group chips: all, chest, back, legs, shoulders, arms, core, favorites.
+- Three dropdown filters: equipment, exercise type (compound/isolation), difficulty.
+- Result count shows the visible exercises, total, and number of active filters.
+- Reset button clears search, chips, and all dropdowns.
+- Empty states separate the favorites case from general no-result cases.
+
+### Exercise detail sheet
+
+- Shows localized name, category, difficulty, equipment, movement type.
+- Shows primary muscles and secondary muscles, plus suggested sets/reps.
+- Step-by-step technique: setup, move, return. Breathing guidance. Common mistakes list. Alternatives.
+- Video section follows the language rules: Arabic video when available, otherwise the available English video is clearly labelled as English with a separate Arabic search link, or both search links when nothing is verified.
+- Locally hosted videos (lat pulldown, leg press, push-up) can still be saved to the device for offline use through the existing Cache API flow.
+- Extra technique reference link is shown where a source exists.
 
 ### Anatomy viewer
-- The previously approved original 3D anatomy viewer appearance has been restored.
-- Current visual mapping uses green for targeted muscles and natural anatomical pink for non-target muscles.
-- The approved anatomy appearance and colors should be preserved unless a future change is explicitly requested.
+
+- The previously approved 3D anatomy viewer appearance is preserved: green for targeted muscles and natural anatomical pink for non-target muscles.
+- Each exercise now carries its own anatomy mapping (`anatomy.primary` and `anatomy.secondary` part names from the open-anatomy-3d model). The old 14-entry ID map is kept only as a fallback.
+- All 147 exercises map to model parts, so opening any exercise updates the 3D highlight. Loading and error states remain; the simplified illustration is the fallback if the 3D model cannot load.
 
 ### Training log
-- The training log exercise selector now includes 14 exercise options, aligned with the exercise library.
-- Workout entries are stored locally in the browser using localStorage.
-- The page includes workout logging and existing rest-timer controls.
+
+- The exercise selector is now built from the shared library: 147 options grouped by muscle group in 6 groups. The old 14 static options were replaced. Saved old log entries are preserved and still display.
+- New optional field: weight used (kg, 0–500, decimals allowed). Old entries without weight still work.
+- Log entries store exercise, sets, reps, optional weight, optional note, and date.
+- Workout entries are stored locally in the browser using localStorage (latest 100 entries).
+- Statistics strip: number of sessions, total sets, and total training volume (weight × reps) when weights are recorded.
 - Users can delete saved log entries.
-- The log is designed for local use; cloud synchronization is not implemented.
+- Backup export and validated import are kept; import now preserves a valid weight when present and keeps the old validation for the other fields. Import still replaces the current log after confirmation.
 
-### Backup and restore
-- Export backup downloads a JSON file containing app/version metadata, export timestamp, and workout log data.
-- Import backup accepts a JSON file and validates its structure and workout fields before importing.
-- Import checks file size (maximum 1 MB), date validity, exercise text, and set/repetition ranges.
-- The import flow asks for confirmation before replacing the existing local log.
-- The import process limits accepted records to the latest 100 valid entries.
-- **Important:** Export the current log before importing a backup, because import replaces the existing local log.
+### Offline/PWA
 
-### Offline/PWA groundwork
-- A service worker caches the app shell and includes the training page in its core cache list.
-- The service worker cache version is currently `gym-bro-shell-v22`.
-- Some locally hosted exercise media are included in the offline cache.
-- Core cached pages/assets may remain available offline after a successful prior load and service-worker installation.
+- Service worker cache version is now `gym-bro-shell-v23`.
+- Core cache now includes `exercises.js`, so the full exercise library and all instructions work offline after the first visit.
+- Exercise images (one per muscle group) are cached when available; a sixth image for core was added.
+- The library page shows an online/offline status line and explains that exercise data works offline while images and videos need internet.
+- YouTube embeds still need internet. Only the three locally hosted videos can be saved for offline use.
 
 ## 3. Recent repository changes
 
 | Area | Change | Status |
 |---|---|---|
-| `index.html` | Expanded exercise search matching, result count, keyboard accessibility, favorite accessibility, and improved empty states | Implemented |
-| `training.html` | Expanded exercise selector to 14 exercises | Implemented |
-| `training.html` | Added JSON backup export | Implemented |
-| `training.html` | Added validated JSON backup import with confirmation | Implemented |
-| `sw.js` | Updated cache version to `gym-bro-shell-v22` | Implemented |
-
-Recent commits associated with these changes:
-- `cc3acdbbe77349fec481e6bdf8d1a63cb6bb5e66` — exercise library search and accessibility improvements.
-- `94654f5d9f5f77d001c75b89b95900fa3c5adc0b` — service worker cache v21.
-- `bef32937d9eb773a81762c1158a638a0a05651e4` — training log and backup functionality.
-- `0bed122ebdc197a94f32d4394a78fdf3c4730c64` — corrected training exercise option to Romanian deadlift.
-- `815be09b1ad5e9787d94c423e01d0f3dadd63acb` — service worker cache v22.
+| `exercises.js` | New shared library: 147 bilingual exercises, anatomy mapping, verified video IDs only | Implemented |
+| `index.html` | Filters by equipment/type/level, full-metadata search, richer detail sheet, per-exercise anatomy, offline status, removed fake "coming soon" button | Implemented |
+| `training.html` | Library-driven selector (147 options), weight field, statistics strip, weight in import/export | Implemented |
+| `sw.js` | Cache `gym-bro-shell-v23`, precache `exercises.js`, added core image | Implemented |
+| `PROJECT_STATUS.md` | Updated status, counts, and remaining tasks | Implemented |
 
 ## 4. Known limitations
 
 - YouTube embeds and external video search links need internet access.
-- Only a limited set of media files are currently cached locally; the entire video library is not available offline.
+- Only 32 of 147 exercises have a verified demonstration video. Arabic verified videos are fewer than English ones; the UI labels languages honestly.
+- Only three locally hosted videos can be saved for offline use; the full video library is not available offline.
+- The 3D model and its Three.js assets are cached separately on demand; a first load needs internet.
 - Workout logs are stored in the current browser/device only. Clearing browser site data or changing browsers/devices can make local data unavailable unless a backup was exported.
 - Backup import replaces the current log rather than merging records.
-- A successful syntax check does not prove that every screen, interaction, video, or offline scenario works correctly on all phones and browsers.
-- No full visual/device QA pass is recorded for the latest changes.
-- Exercise coverage is currently limited to 14 entries. The goal of the planned expansion is a broad, organized exercise reference covering the major gym equipment types and training methods; it is not complete yet.
-- The app does not yet have account-based cloud backup or multi-device synchronization.
+- No cloud sync or account system exists.
+- A successful headless DOM test does not prove that every screen, interaction, touch target, video, or offline scenario works correctly on all phones and browsers.
+- The 3D highlight colors and shape were not visually reviewed after the data change; only the automated DOM/canvas load was checked.
+- Information accuracy was written from standard technique guidance; a qualified coach should still review the full 147-entry library over time.
 
 ## 5. Still to do
 
 ### High priority
 - [ ] Test the live app on a real Android phone and desktop browser, including Arabic and English layouts.
-- [ ] Test search, favorites, exercise details, video links, and keyboard/focus behavior.
-- [ ] Test training log create/edit/delete flows and confirm that data persists after reload.
+- [ ] Visually review the 3D anatomy highlights for a sample of exercises in every muscle group.
+- [ ] Check for layout overflow, unreadable text, and touch targets on small screens, including the new filter panel.
+- [ ] Test search, favorites, filters, exercise details, video links, and keyboard/focus behavior on real devices.
+- [ ] Test training log create/delete flows and confirm that data persists after reload.
 - [ ] Test backup export and import using valid, malformed, oversized, and partially invalid JSON files.
-- [ ] Test offline behavior after the app has loaded once, including reload while offline.
-- [ ] Check for layout overflow, unreadable text, and touch targets on small screens.
-- [ ] Review exercise instructions, muscle mappings, and video destinations for accuracy.
+- [ ] Test offline behavior after the app has loaded once, including reload while offline with the new `exercises.js` cache.
+- [ ] Review exercise instructions, muscle mappings, and video destinations for accuracy with a qualified coach.
 
-### Comprehensive exercise library — planned future work
-The intention is to build a large, searchable exercise library covering the main equipment and exercise categories found in typical gyms, rather than stopping at the current 14 exercises.
-
-- [ ] Add a wide range of machine-based exercises, organized by muscle group (for example: chest press/pec deck, pulldown/row, shoulder machines, leg press/extensions/curls, calf machines, and arm machines).
-- [ ] Add cable and pulley exercises, including different handles, angles, and movement variations.
-- [ ] Add barbell, dumbbell, Smith machine, and plate-loaded exercises.
-- [ ] Add bodyweight, calisthenics, resistance-band, and home-training alternatives.
-- [ ] Organize exercises by primary muscle, secondary muscles, equipment, difficulty, and movement pattern.
-- [ ] For each exercise, add accurate equipment identification, setup instructions, step-by-step technique, breathing guidance, common mistakes, and suitable alternatives.
-- [ ] Add a real-person demonstration video for each exercise where a reliable suitable video is available; provide honest language labels and Arabic search alternatives when needed.
-- [ ] Add accurate target-muscle highlighting in the anatomy viewer for every exercise.
-- [ ] Add filters for muscle group, machine/equipment, and exercise type, plus search that works across all exercise metadata.
-- [ ] Keep the training log exercise choices synchronized with the growing library.
-- [ ] Review exercise selection and instructions for safe, age-appropriate technique.
-
-**Scope note:** “Comprehensive” means broad coverage of common gym machines and exercise variations, with new entries added and checked over time. No finite library can promise every variation used in every gym.
-
-### Exercise library and learning
-- [ ] Add a clear step-by-step technique guide to every exercise.
-- [ ] Add equipment alternatives and beginner-friendly regressions where appropriate.
-- [ ] Improve Arabic video coverage; keep language labels accurate when only an English video is available.
+### Comprehensive exercise library — next phases
+- [ ] Add more exercises per muscle group and more variations over time (for example more core and machine accessories, glute-focused machines, forearm work, mobility).
+- [ ] Add more verified Arabic demonstration videos; keep language labels accurate when only an English video is available.
+- [ ] Add verified videos for the remaining 115 exercises where a reliable video is available.
 - [ ] Add reliable exercise thumbnails or locally hosted media where licensing and file size permit.
-- [ ] Review all target-muscle mappings against reliable anatomy and exercise references.
+- [ ] Consider separating "home" exercises into a dedicated easier-to-filter flag if the list grows further.
 
-### Offline and data
-- [ ] Expand offline caching carefully without making the app too large for mobile storage.
-- [ ] Provide a clear offline/online status and explain which content needs internet.
-- [ ] Consider a backup merge option with duplicate handling.
+### Training log and data
+- [ ] Add edit for saved log entries.
+- [ ] Add merge/import option with duplicate handling.
+- [ ] Show per-exercise progress history and personal bests over time.
 - [ ] Consider optional cloud sync/account support only after defining privacy, security, and recovery requirements.
 
 ### Product polish and quality
 - [ ] Run a complete responsive UI review at approximately 390px mobile and 1440px desktop widths.
-- [ ] Check accessibility: contrast, labels, focus order, keyboard use, and screen-reader names.
+- [ ] Check accessibility: contrast, labels, focus order, keyboard use, and screen-reader names for the new filter panel.
 - [ ] Add automated checks for key data and JavaScript behavior where practical.
-- [ ] Review loading, empty, and error states across the app.
 - [ ] Keep documentation updated whenever features or limitations change.
 
-## 6. Suggested next milestones
+## 6. Verification record (this update)
 
-1. **QA pass:** test the current live build on mobile and desktop, then fix any confirmed issues.
-2. **Exercise catalog foundation:** define a consistent data structure for equipment, muscles, instructions, variations, and videos.
-3. **Comprehensive library expansion:** add and verify exercises across common machines, cables, free weights, Smith machine, bodyweight, and home equipment.
-4. **Exercise learning details:** complete technique instructions, demonstrations, and target-muscle mappings.
-5. **Offline improvement:** identify exactly which pages, images, and media can be cached safely.
-6. **Data improvements:** consider optional merge/restore and later cloud sync with clear privacy protections.
+Checks run with Bun and headless Chrome against a local HTTP server:
 
-## 7. Verification record
+- `exercises.js`: loads without errors; 147 exercises; no duplicate IDs; all required fields present for every exercise; every exercise has anatomy keys; 32 exercises with video IDs.
+- `index.html`: inline main script compiles; 147 cards render; muscle chips and 3 dropdown filters populate; result count "عرض 147 من 147 تمرين".
+- Detail sheet (headless DOM test): pec deck shows all new sections and the honest English-video note with Arabic search link; no-video exercise shows the search links; language switch shows English detail sections.
+- Filter test: equipment=cable returns 18, adding difficulty=beginner returns 13, search "ترايسبس" returns 2, reset returns 147.
+- Training page: selector has 147 options in 6 groups; old entry without weight renders; new entry with weight 25.5 kg saves and shows in stats (volume 918 kg).
+- `sw.js` and `manifest.webmanifest`: cache version v23, `exercises.js` in core cache.
+- Not verified: real device touch/layout, actual video playback, offline reload on a phone, and full visual review of the 3D highlight.
 
-The latest reported repository checks confirmed:
-- Training page inline JavaScript syntax: passed.
-- Training selector: 14 exercise options.
-- Romanian deadlift option: present.
-- Backup export and import controls: present.
-- Import validation logic: present.
-- Service worker cache version: `gym-bro-shell-v22`.
-- Training page: included in the service worker core cache list.
-
-**Not yet verified:** complete end-to-end interaction testing, visual testing on physical devices, actual offline playback of all media, and cross-browser compatibility.
-
----
-
-## 8. Working rules for future updates
+## 7. Working rules for future updates
 
 - Inspect the current implementation before changing a file.
 - Preserve the approved anatomy viewer shape and colors unless the user asks for a redesign.
 - Keep the interface mobile-first, clear, and beginner-friendly.
-- Do not label an English video as Arabic.
+- Do not label an English video as Arabic. Do not invent video IDs.
 - Do not claim media works offline unless the media is actually stored and tested locally.
 - After changing cached app files, update the service worker cache version.
+- Keep `exercises.js` as the single source of truth for both pages.
 - Verify changes after committing and record any remaining limitations here.
